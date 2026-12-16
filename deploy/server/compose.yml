@@ -1,23 +1,17 @@
-# Base siempre encendida en un servidor Linux sin escritorio.
+# Always-on base for a Linux server without a desktop. Copy it to the project root.
 name: und3rdeck
 
 services:
   deck:
-    image: python:3.14.9-alpine3.24
+    build: .                   # Dockerfile: Python without pip
+    image: und3rdeck:local
     container_name: und3rdeck
-    command: ["python", "-u", "/app/agent/deck.py"]
-    network_mode: host         # escuchar en la IP de Tailscale y medir la red del equipo
-    pid: host                  # ver los procesos del equipo
+    network_mode: host         # listen on the Tailscale IP and measure the host network
+    pid: host                  # see the host processes
     user: "1000:1000"
-    environment:
-      HOME: /config
-      PYTHONDONTWRITEBYTECODE: "1"
     volumes:
-      - ./agent:/app/agent:ro
-      - ./web:/app/web:ro
-      - ./config:/app/config:ro
       - ./user:/config/.config/und3rdeck:ro          # deck.json: owner, peers, buttons
-      - /var/run/tailscale:/var/run/tailscale:ro     # identidad de quien se conecta
+      - /var/run/tailscale:/var/run/tailscale:ro     # identity of whoever connects
       - /etc/os-release:/etc/os-release:ro
     read_only: true
     cap_drop: [ALL]

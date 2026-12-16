@@ -1,0 +1,13 @@
+{
+  "key": "und3rdeck",
+  "name": "Und3rDeck",
+  "python_tests": { "source": "agent", "tests": "tests", "min_coverage": 80 },
+  "images": [{ "name": "und3rdeck", "file": "Dockerfile", "context": "." }],
+  "sonar": {
+    "sonar.sources": "agent,web,tools,deploy,config,install.sh,Dockerfile",
+    "sonar.tests": "tests",
+    "sonar.python.version": "3.9",
+    "sonar.python.coverage.reportPaths": "coverage.xml",
+    "sonar.coverage.exclusions": "web/**,tools/**,install.sh"
+  }
+}

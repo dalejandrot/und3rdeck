@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-16",
+  "passed": true,
+  "fingerprint": "958dc745cc5dbec975781edf7b4686fddef5b1df0c0dbb86308989c666072a11",
+  "checks": [
+    {
+      "check": "Unit tests",
+      "passed": true,
+      "result": "43 tests"
+    },
+    {
+      "check": "Python coverage",
+      "passed": true,
+      "result": "87% (minimum 80%)"
+    },
+    {
+      "check": "Bandit",
+      "passed": true,
+      "result": "0 medium or high findings"
+    },
+    {
+      "check": "ShellCheck",
+      "passed": true,
+      "result": "1 scripts"
+    },
+    {
+      "check": "Hadolint",
+      "passed": true,
+      "result": "1 Dockerfiles"
+    },
+    {
+      "check": "Gitleaks",
+      "passed": true,
+      "result": "full history and current files"
+    },
+    {
+      "check": "Trivy: repository",
+      "passed": true,
+      "result": "0 vulnerabilities, 0 secrets, 0 misconfigurations"
+    },
+    {
+      "check": "Trivy: image und3rdeck",
+      "passed": true,
+      "result": "0 vulnerabilities in 30 packages (all severities, fixed or not), 0 secrets"
+    },
+    {
+      "check": "SonarQube quality gate",
+      "passed": true,
+      "result": "OK"
+    },
+    {
+      "check": "SonarQube ratings",
+      "passed": true,
+      "result": "security A, reliability A, maintainability A"
+    },
+    {
+      "check": "SonarQube open issues",
+      "passed": true,
+      "result": "0 issues, 0 security hotspots, 1312 lines"
+    }
+  ],
+  "tools": {
+    "trivy": "aquasec/trivy:0.77.0",
+    "gitleaks": "ghcr.io/gitleaks/gitleaks:v8.30.1",
+    "shellcheck": "koalaman/shellcheck:v0.12.0",
+    "hadolint": "hadolint/hadolint:v2.16.1",
+    "scanner": "sonarsource/sonar-scanner-cli:12.5.0.4351_8.5.0",
+    "sonarqube": "26.12.0.136340",
+    "coverage": "7.18.0",
+    "bandit": "1.9.4"
+  }
+}

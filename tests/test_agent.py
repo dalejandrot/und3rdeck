@@ -31,7 +31,7 @@ Pages occupied by compressor:              50000.
 NET = """Name       Mtu   Network       Address            Ipkts Ierrs     Ibytes    Opkts Oerrs     Obytes  Coll
 lo0        16384 <Link#1>                       9999     0    9999999     9999     0    9999999     0
 en0        1500  <Link#11>   aa:bb:cc:dd:ee:ff  1000     0       5000      900     0       3000     0
-en0        1500  192.168.68    192.168.68.102   1000     -       5000      900     -       3000     -
+en0        1500  192.0.2       192.0.2.102      1000     -       5000      900     -       3000     -
 utun4      1280  <Link#20>                       100     0        700      100     0        700     0
 """
 

@@ -56,20 +56,20 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 button:focus-visible, #vol-bar:focus-visible { outline: 4px solid var(--cyan); outline-offset: 2px; }
 svg.ic { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: square; stroke-linejoin: miter; display: block; }
 .jp { font-family: "NotoJP", "Noto Serif CJK JP", serif; font-weight: normal; }
-.seg { font-family: "DSEG7"; color: var(--seg); text-shadow: 0 0 14px var(--seg); }
+.seg { font-family: "DSEG7", monospace; color: var(--seg); text-shadow: 0 0 14px var(--seg); }
 #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1200px; transform-origin: 0 0; overflow: hidden; background: var(--bg); }
 
 header { position: absolute; left: 20px; right: 20px; top: 12px; height: 96px; display: flex; align-items: center; border-bottom: 3px solid var(--line); }
 .brand { text-align: left; white-space: nowrap; height: 88px; margin-right: 36px; }
-.brand b { font: 700 56px "Oswald"; letter-spacing: 3px; color: var(--line); }
+.brand b { font: 700 56px "Oswald", sans-serif; letter-spacing: 3px; color: var(--line); }
 .brand .jp { font-size: 30px; color: var(--text-dim); margin-left: 18px; }
 #hosts { flex: 1; display: flex; }
-#hosts button { height: 72px; padding: 0 26px; margin-right: 12px; border: 2px solid var(--line-dim); font: 600 30px "Barlow"; letter-spacing: 1px; color: var(--text); display: flex; align-items: center; }
+#hosts button { height: 72px; padding: 0 26px; margin-right: 12px; border: 2px solid var(--line-dim); font: 600 30px "Barlow", sans-serif; letter-spacing: 1px; color: var(--text); display: flex; align-items: center; }
 #hosts button.on { border-color: var(--ok); background: var(--ok-dim); }
 #hosts i { width: 16px; height: 16px; margin-right: 14px; background: var(--text-dim); }
 #hosts i.up { background: var(--ok); } #hosts i.down { background: var(--deny); }
 .clock { display: flex; align-items: center; height: 88px; }
-.clock span:first-child { font: 600 28px "Barlow"; letter-spacing: 1px; margin-right: 24px; text-transform: uppercase; }
+.clock span:first-child { font: 600 28px "Barlow", sans-serif; letter-spacing: 1px; margin-right: 24px; text-transform: uppercase; }
 .clock .seg { font-size: 56px; }
 
 #pager { position: absolute; left: 0; right: 0; top: 124px; height: 946px; overflow: hidden; }
@@ -81,7 +81,7 @@ header { position: absolute; left: 20px; right: 20px; top: 12px; height: 96px; d
 .panel:before { content: ""; position: absolute; left: -2px; top: -2px; width: 30px; height: 30px; border-left: 5px solid var(--line); border-top: 5px solid var(--line); pointer-events: none; }
 
 #tabs { position: absolute; left: 20px; right: 20px; bottom: 14px; height: 102px; display: flex; }
-#tabs button { text-transform: uppercase; flex: 1; margin-right: 12px; border: 2px solid var(--line-dim); font: 700 32px "Oswald"; letter-spacing: 3px; color: var(--text-dim); display: flex; align-items: center; justify-content: center; }
+#tabs button { text-transform: uppercase; flex: 1; margin-right: 12px; border: 2px solid var(--line-dim); font: 700 32px "Oswald", sans-serif; letter-spacing: 3px; color: var(--text-dim); display: flex; align-items: center; justify-content: center; }
 #tabs button:last-child { margin-right: 0; }
 #tabs .jp { font-size: 32px; margin-right: 16px; letter-spacing: 0; }
 #tabs button.on { background: var(--line); border-color: var(--line); color: var(--bg); }
@@ -91,7 +91,7 @@ header { position: absolute; left: 20px; right: 20px; top: 12px; height: 96px; d
 #buttons button { width: calc(20% - 18px); margin: 9px; min-height: 290px; border: 3px solid var(--line-dim); background: var(--panel); color: var(--amber); display: flex; flex-direction: column; align-items: center; justify-content: center;
   clip-path: polygon(0 0, calc(100% - 44px) 0, 100% 44px, 100% 100%, 44px 100%, 0 calc(100% - 44px)); }
 #buttons svg { width: 124px; height: 124px; }
-#buttons span { margin-top: 26px; font: 600 36px "Barlow"; letter-spacing: 1px; color: var(--text); }
+#buttons span { margin-top: 26px; font: 600 36px "Barlow", sans-serif; letter-spacing: 1px; color: var(--text); }
 #buttons button:active, #buttons .busy { background: var(--line); color: var(--bg); border-color: var(--line); }
 #buttons button:active span, #buttons .busy span { color: var(--bg); }
 #buttons .ok { border-color: var(--ok); color: var(--ok); background: var(--ok-dim); }
@@ -100,11 +100,11 @@ header { position: absolute; left: 20px; right: 20px; top: 12px; height: 96px; d
 
 /* Sistema */
 .gauge { height: 228px; padding: 16px 24px; }
-.gauge .t { display: flex; align-items: baseline; font: 600 28px "Barlow"; letter-spacing: 2px; color: var(--text-dim); white-space: nowrap; }
+.gauge .t { display: flex; align-items: baseline; font: 600 28px "Barlow", sans-serif; letter-spacing: 2px; color: var(--text-dim); white-space: nowrap; }
 .gauge .t .jp { color: var(--line); margin-right: 12px; letter-spacing: 0; }
 .gauge .t em { font-style: normal; margin-left: auto; padding-left: 14px; overflow: hidden; text-overflow: ellipsis; color: var(--text); letter-spacing: 0; }
-.gauge .v { font: 700 78px/1.2 "Oswald"; color: var(--text); white-space: nowrap; }
-.gauge .v small { font: 600 34px "Barlow"; color: var(--text-dim); margin-left: 18px; }
+.gauge .v { font: 700 78px/1.2 "Oswald", sans-serif; color: var(--text); white-space: nowrap; }
+.gauge .v small { font: 600 34px "Barlow", sans-serif; color: var(--text-dim); margin-left: 18px; }
 .gauge.mid .v { color: var(--warn); } .gauge.hot .v { color: var(--deny); } .gauge.hot { border-color: var(--deny); }
 .bar { display: flex; height: 36px; margin-top: 12px; }
 .bar i { flex: 1; margin-right: 4px; background: var(--line-faint); }
@@ -115,7 +115,7 @@ header { position: absolute; left: 20px; right: 20px; top: 12px; height: 96px; d
 #procs div { display: flex; font-size: 28px; line-height: 50px; }
 #procs b { font-weight: normal; margin-left: auto; color: var(--amber); }
 .pad { padding: 16px 24px; }
-.pad .t { font: 600 28px "Barlow"; letter-spacing: 2px; color: var(--text-dim); }
+.pad .t { font: 600 28px "Barlow", sans-serif; letter-spacing: 2px; color: var(--text-dim); }
 .pad .t .jp { color: var(--line); margin-right: 12px; letter-spacing: 0; }
 
 /* Audio */
@@ -124,9 +124,9 @@ header { position: absolute; left: 20px; right: 20px; top: 12px; height: 96px; d
 #cover { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-size: cover; background-position: center; }
 #ring, .hx { display: none; }
 #player { position: absolute; left: 560px; right: 20px; top: 0; height: 500px; }
-.kick { font: 600 28px "Barlow"; letter-spacing: 3px; color: var(--cyan); text-transform: uppercase; height: 40px; }
-#m-title { font: 700 58px/1.25 "Oswald"; color: var(--text); max-height: 146px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-#m-artist { font: 600 36px "Barlow"; color: var(--text-dim); margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; height: 46px; }
+.kick { font: 600 28px "Barlow", sans-serif; letter-spacing: 3px; color: var(--cyan); text-transform: uppercase; height: 40px; }
+#m-title { font: 700 58px/1.25 "Oswald", sans-serif; color: var(--text); max-height: 146px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+#m-artist { font: 600 36px "Barlow", sans-serif; color: var(--text-dim); margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; height: 46px; }
 #m-progress { position: absolute; left: 0; right: 0; bottom: 176px; }
 .line { height: 12px; background: var(--line-faint); } .line i { display: block; height: 100%; width: 0; background: var(--line); }
 .times { display: flex; justify-content: space-between; margin-top: 8px; color: var(--text-dim); height: 34px; }
@@ -142,7 +142,7 @@ header { position: absolute; left: 20px; right: 20px; top: 12px; height: 96px; d
 #vol.muted #mute { color: var(--deny); } #vol.muted #vol-bar i.on { background: var(--deny); }
 #vol-bar { flex: 1; height: 130px; padding: 30px 0; margin: 0 24px; display: flex; }
 #vol-bar i { flex: 1; margin-right: 5px; background: var(--line-faint); pointer-events: none; } #vol-bar i.on { background: var(--ok); }
-#vol-val { width: 150px; text-align: right; font: 700 60px "Oswald"; }
+#vol-val { width: 150px; text-align: right; font: 700 60px "Oswald", sans-serif; }
 #spec { left: 20px; right: 20px; top: 694px; height: 244px; padding: 20px 0 0; text-align: center; }
 #spec canvas { width: 1840px; height: 200px; }
 #spec-off { position: absolute; left: 0; right: 0; top: 95px; color: var(--text-dim); }
@@ -150,17 +150,17 @@ header { position: absolute; left: 20px; right: 20px; top: 12px; height: 96px; d
 /* Reloj y clima */
 #bigclock { left: 20px; top: 0; width: 1130px; height: 520px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 #big-time { font-size: 196px; line-height: 1.1; }
-#big-date { font: 600 46px "Barlow"; letter-spacing: 2px; margin-top: 44px; text-transform: uppercase; }
+#big-date { font: 600 46px "Barlow", sans-serif; letter-spacing: 2px; margin-top: 44px; text-transform: uppercase; }
 #now { left: 1172px; right: 20px; top: 0; height: 520px; padding: 28px 36px; }
 #now .row { display: flex; align-items: center; justify-content: space-between; color: var(--amber); }
 #now .row svg { width: 190px; height: 190px; }
-#now .row b { font: 700 170px/1.2 "Oswald"; color: var(--text); }
-#now p { font: 600 36px/1.5 "Barlow"; } #now p.d { color: var(--text-dim); }
+#now .row b { font: 700 170px/1.2 "Oswald", sans-serif; color: var(--text); }
+#now p { font: 600 36px/1.5 "Barlow", sans-serif; } #now p.d { color: var(--text-dim); }
 #week { position: absolute; left: 20px; right: 20px; top: 542px; height: 396px; display: flex; }
-#week .panel { position: relative; flex: 1; margin-right: 12px; text-align: center; padding-top: 20px; font: 600 34px "Barlow"; color: var(--text-dim); }
+#week .panel { position: relative; flex: 1; margin-right: 12px; text-align: center; padding-top: 20px; font: 600 34px "Barlow", sans-serif; color: var(--text-dim); }
 #week .panel:last-child { margin-right: 0; }
 #week svg { width: 100px; height: 100px; margin: 12px auto; color: var(--amber); }
-#week b { display: block; font: 700 58px/1.25 "Oswald"; color: var(--text); }
+#week b { display: block; font: 700 58px/1.25 "Oswald", sans-serif; color: var(--text); }
 #week .dn { text-transform: uppercase; } #week .mn { display: block; }
 #week .rain { color: var(--cyan); }
 
@@ -168,10 +168,10 @@ header { position: absolute; left: 20px; right: 20px; top: 12px; height: 96px; d
 #spaces { height: 100%; display: flex; overflow-x: auto; touch-action: pan-x; }
 #spaces .ws { position: relative; flex: 1 0 355px; min-width: 355px; max-width: 930px; margin-right: 14px; height: 938px; overflow: hidden; display: flex; flex-direction: column; }
 #spaces .ws.on { border-color: var(--ok); }
-#spaces .num { width: 100%; height: 150px; flex: none; font: 700 84px "Oswald"; color: var(--cyan); border-bottom: 2px solid var(--line-dim); }
+#spaces .num { width: 100%; height: 150px; flex: none; font: 700 84px "Oswald", sans-serif; color: var(--cyan); border-bottom: 2px solid var(--line-dim); }
 #spaces .ws.on .num { background: var(--ok-dim); color: var(--ok); }
 #spaces .win { display: block; width: 100%; padding: 14px 22px; min-height: 116px; text-align: left; border-bottom: 2px solid var(--line-faint); overflow: hidden; }
-#spaces .win b { display: block; font: 600 34px "Barlow"; color: var(--amber); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#spaces .win b { display: block; font: 600 34px "Barlow", sans-serif; color: var(--amber); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #spaces .win span { display: block; font-size: 24px; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #spaces .win.focus { background: rgba(70, 216, 255, .1); } #spaces .win.focus b { color: var(--cyan); }
 #spaces button:active { background: var(--line); }
@@ -190,21 +190,21 @@ header { position: absolute; left: 20px; right: 20px; top: 12px; height: 96px; d
 .tc button { display: block; width: 100%; color: #fff; }
 .tc img { display: block; width: 100%; height: 278px; border: 5px solid #444; }
 .tc.on img { border-color: #fff; }
-.tc b { display: block; height: 92px; padding-top: 22px; font: 600 48px/1.2 "Barlow"; }
+.tc b { display: block; height: 92px; padding-top: 22px; font: 600 48px/1.2 "Barlow", sans-serif; }
 .tc.on b:after { content: " · en uso"; font-weight: 600; color: #bbb; }
-.pal { display: flex; } .pal button { height: 96px; margin: 0 8px; border: 3px solid #555; font: 600 36px "Barlow"; }
+.pal { display: flex; } .pal button { height: 96px; margin: 0 8px; border: 3px solid #555; font: 600 36px "Barlow", sans-serif; }
 .pal .on { border-color: #fff; }
 
 /* Capas */
-#toast { position: absolute; left: 50%; bottom: 140px; transform: translateX(-50%); padding: 20px 40px; background: var(--deny); color: #fff; font: 600 34px "Barlow"; opacity: 0; transition: opacity .2s; pointer-events: none; white-space: nowrap; }
+#toast { position: absolute; left: 50%; bottom: 140px; transform: translateX(-50%); padding: 20px 40px; background: var(--deny); color: #fff; font: 600 34px "Barlow", sans-serif; opacity: 0; transition: opacity .2s; pointer-events: none; white-space: nowrap; }
 #toast.show { opacity: 1; }
 #offline { position: absolute; left: 0; right: 0; top: 124px; bottom: 0; background: rgba(20, 0, 0, .93); color: var(--deny); text-align: center; padding-top: 190px; }
-#offline .jp { font-size: 220px; line-height: 1.1; } #offline b { font: 700 90px "Oswald"; letter-spacing: 16px; } #offline p { color: var(--text); font-size: 32px; margin-top: 24px; }
+#offline .jp { font-size: 220px; line-height: 1.1; } #offline b { font: 700 90px "Oswald", sans-serif; letter-spacing: 16px; } #offline p { color: var(--text); font-size: 32px; margin-top: 24px; }
 #confirm { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, .8); display: flex; align-items: center; justify-content: center; }
 #confirm .box { width: 980px; padding: 44px; border: 4px solid var(--line); background: var(--bg); text-align: center; }
-#confirm .jp { font-size: 130px; line-height: 1.2; color: var(--line); } #confirm p { font: 600 46px "Barlow"; margin: 16px 0 40px; }
+#confirm .jp { font-size: 130px; line-height: 1.2; color: var(--line); } #confirm p { font: 600 46px "Barlow", sans-serif; margin: 16px 0 40px; }
 #confirm .box > div:last-child { display: flex; }
-#confirm button { flex: 1; height: 140px; margin: 0 12px; border: 3px solid var(--line-dim); font: 700 42px "Oswald"; letter-spacing: 2px; }
+#confirm button { flex: 1; height: 140px; margin: 0 12px; border: 3px solid var(--line-dim); font: 700 42px "Oswald", sans-serif; letter-spacing: 2px; }
 #cf-yes { background: var(--line); color: var(--bg); }
 #fx { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0, rgba(0,0,0,.16) 1px, transparent 1px, transparent 3px); }
 @media (prefers-reduced-motion: reduce) { #track, #toast { transition: none; } }

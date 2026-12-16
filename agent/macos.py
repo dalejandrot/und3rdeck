@@ -23,16 +23,18 @@ def parse_top(out):
     total = round(float(m.group(1)) + float(m.group(2)), 1) if m else 0.0
     procs = []
     for line in last.splitlines():
-        m = re.match(r"^(\d+)\*?\s+(.+?)\s+([\d.]+)\s+(\d+)([BKMG])[+-]?\s*$", line)
-        if m:
-            mb = int(m.group(4)) * {"B": 0, "K": 1 / 1024, "M": 1, "G": 1024}[m.group(5)]
-            procs.append({"name": m.group(2), "cpu": float(m.group(3)), "mem_mb": int(mb)})
+        f = line.split()  # PID, nombre (puede llevar espacios), %CPU, memoria
+        size = re.fullmatch(r"(\d+)([BKMG])[+-]?", f[-1]) if len(f) > 3 and f[0].rstrip("*").isdigit() else None
+        if size and re.fullmatch(r"\d+(\.\d+)?", f[-2]):
+            mb = int(size.group(1)) * {"B": 0, "K": 1 / 1024, "M": 1, "G": 1024}[size.group(2)]
+            procs.append({"name": " ".join(f[1:-2]), "cpu": float(f[-2]), "mem_mb": int(mb)})
     return total, procs[:6]
 
 
 def parse_vm_stat(out):
     size = int(re.search(r"page size of (\d+)", out).group(1))
-    v = {k.strip('"'): int(n) for k, n in re.findall(r'^(.+?):\s+(\d+)\.$', out, re.M)}
+    rows = (line.rstrip(".").rpartition(":") for line in out.splitlines())
+    v = {k.strip('"'): int(n) for k, _, n in rows if n.strip().isdigit()}
     # igual que "Memoria usada" en Monitor de Actividad: app + fija + comprimida
     app = v.get("Anonymous pages", 0) - v.get("Pages purgeable", 0)
     return (app + v.get("Pages wired down", 0) + v.get("Pages occupied by compressor", 0)) * size
@@ -50,17 +52,25 @@ def parse_netstat(out):
 
 def parse_apps(out, front):
     """Apps con icono en el Dock, según `lsappinfo list` (no necesita permiso de Automatización)."""
-    apps = []
-    for m in re.finditer(r'^ *\d+\) "(.*?)" (ASN:[^\s:]+):?[^\n]*$(.*?)(?=^ *\d+\) "|\Z)', out, re.M | re.S):
-        bundle = re.search(r'bundleID="([^"]+)"', m.group(3))
-        if bundle and 'type="Foreground"' in m.group(3):
-            apps.append({"id": bundle.group(1), "app": m.group(1), "title": "",
-                         "focused": m.group(2) == front.strip().rstrip(":")})
+    apps, front = [], front.strip().rstrip(":")
+    blocks = []
+    for line in out.splitlines():  # cada app empieza con: 12) "Nombre" ASN:...
+        num, _, head = line.strip().partition(') "')
+        if num.isdigit():
+            blocks.append(head)
+        elif blocks:
+            blocks[-1] += "\n" + line
+    for block in blocks:
+        name, _, rest = block.split("\n", 1)[0].partition('" ASN:')
+        bundle = re.search(r'bundleID="([^"]+)"', block)
+        if rest and bundle and 'type="Foreground"' in block:
+            apps.append({"id": bundle.group(1), "app": name, "title": "",
+                         "focused": "ASN:" + rest.split()[0].rstrip(":") == front})
     return sorted(apps, key=lambda a: a["app"].lower())
 
 
 def parse_batt(out):
-    m = re.search(r"(\d+)%;", out)
+    m = re.search(r"\b(\d{1,3})%;", out)
     return {"pct": int(m.group(1)), "plugged": "AC Power" in out} if m else None
 
 
@@ -159,7 +169,7 @@ end tell''' % (app, app, art))
         return False
 
     def focus_window(self, wid):
-        return bool(re.match(r"^[A-Za-z0-9][\w.-]*$", wid)) and run(["open", "-b", wid]) is not None
+        return bool(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,200}", wid)) and run(["open", "-b", wid]) is not None
 
     def available(self, argv):
         if argv[:2] == ["open", "-a"]:

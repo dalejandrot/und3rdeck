@@ -1,76 +1,82 @@
 # Und3rDeck
 
-Panel táctil para controlar y vigilar equipos **Linux (Omarchy/Hyprland) y macOS** desde una tablet, a través de Tailscale.
+[![Local scan](docs/security/scan.svg)](docs/security/report.md)
+[![SonarQube security](docs/security/sonar-security.svg)](docs/security/report.md)
+[![SonarQube reliability](docs/security/sonar-reliability.svg)](docs/security/report.md)
+[![SonarQube maintainability](docs/security/sonar-maintainability.svg)](docs/security/report.md)
+[![Trivy image](docs/security/trivy-image.svg)](docs/security/report.md)
+[![Gitleaks](docs/security/gitleaks.svg)](docs/security/report.md)
+[![Tests](docs/security/tests.svg)](docs/security/report.md)
+[![Python coverage](docs/security/coverage.svg)](docs/security/report.md)
 
-![Página de botones con el tema Kokaku, inspirado en Ghost in the Shell](docs/img/kokaku.webp)
+A touch panel to control and monitor **Linux (Omarchy/Hyprland) and macOS** computers from a tablet, over Tailscale.
 
-- **Botones:** abre apps y ejecuta acciones en el equipo.
-- **Sistema:** CPU, GPU, memoria, disco, red y procesos.
-- **Audio:** música, volumen y visualizador.
-- **Clima:** reloj y pronóstico de siete días.
-- **Escritorios:** escritorios y ventanas de Hyprland, o apps abiertas en macOS.
+![Buttons page with the Kokaku theme, inspired by Ghost in the Shell](docs/img/kokaku.webp)
 
-Cada equipo corre el mismo agente, en Python y sin dependencias. La tablet abre uno y cambia entre equipos desde la barra superior.
+- **Buttons:** open apps and run actions on the computer.
+- **System:** CPU, GPU, memory, disk, network and processes.
+- **Audio:** music, volume and visualizer.
+- **Weather:** clock and seven-day forecast.
+- **Workspaces:** Hyprland workspaces and windows, or open apps on macOS.
 
-## Instalar
+Every computer runs the same agent, written in Python with no dependencies. The tablet opens one of them and switches between computers from the top bar. The panel itself is in Spanish for now.
 
-Necesitas Tailscale en la tablet y en los equipos, y Python 3.9 o superior en cada equipo.
+## Install
+
+You need Tailscale on the tablet and on every computer, and Python 3.9 or later on every computer.
 
     git clone git@github.com:dalejandrot/und3rdeck.git
     cd und3rdeck
     python3 agent/deck.py --check
-    ./install.sh otro-equipo.tailnet.ts.net
+    ./install.sh other-computer.tailnet.ts.net
 
-Después abre `http://<equipo>:7373` en la tablet.
+Then open `http://<computer>:7373` on the tablet.
 
-- [Requisitos](docs/requisitos.md): qué necesita cada sistema y qué se pierde si falta algo.
-- [Instalación y despliegue](docs/instalacion.md): PC, Mac, servidor con Docker, tablet, configuración, actualización y problemas frecuentes.
+- [Requirements](docs/requirements.md): what each system needs, and what you lose if something is missing.
+- [Installation and deployment](docs/installation.md): PC, Mac, Docker server, tablet, settings, updates and troubleshooting.
+- [Security](SECURITY.md): how access works, what is scanned and the known limits.
 
-## Temas
+## Themes
 
-| Tema | Inspiración |
+| Theme | Inspired by |
 |---|---|
 | Magi | Evangelion |
 | Kokaku | Ghost in the Shell (1995) |
 | Bebop | Cowboy Bebop |
-| Marea | Original: un cuarto inundado lleno de monitores |
+| Marea | Original: a flooded room full of monitors |
 
 | Magi | Kokaku |
 |---|---|
-| ![Magi, botones](docs/img/magi.webp) | ![Kokaku, audio](docs/img/kokaku-audio.webp) |
-| ![Magi, escritorios](docs/img/magi-escritorios.webp) | ![Kokaku, sistema](docs/img/kokaku-sistema.webp) |
-| ![Magi con la paleta EVA-01](docs/img/magi-eva01.webp) | ![Kokaku, clima](docs/img/kokaku-clima.webp) |
+| ![Magi, buttons](docs/img/magi.webp) | ![Kokaku, audio](docs/img/kokaku-audio.webp) |
+| ![Magi, workspaces](docs/img/magi-escritorios.webp) | ![Kokaku, system](docs/img/kokaku-sistema.webp) |
+| ![Magi with the EVA-01 palette](docs/img/magi-eva01.webp) | ![Kokaku, weather](docs/img/kokaku-clima.webp) |
 
 | Bebop | Marea |
 |---|---|
-| ![Bebop, botones](docs/img/bebop.webp) | ![Marea, botones](docs/img/marea.webp) |
-| ![Bebop, sistema](docs/img/bebop-sistema.webp) | ![Marea, sistema](docs/img/marea-sistema.webp) |
+| ![Bebop, buttons](docs/img/bebop.webp) | ![Marea, buttons](docs/img/marea.webp) |
+| ![Bebop, system](docs/img/bebop-sistema.webp) | ![Marea, system](docs/img/marea-sistema.webp) |
 | ![Bebop, audio](docs/img/bebop-audio.webp) | ![Marea, audio](docs/img/marea-audio.webp) |
-| ![Selector de temas](docs/img/selector.webp) | ![Marea, escritorios](docs/img/marea-escritorios.webp) |
+| ![Theme picker](docs/img/selector.webp) | ![Marea, workspaces](docs/img/marea-escritorios.webp) |
 
-Las capturas usan datos de ejemplo. Toca el título para cambiar de tema; cada tablet recuerda el suyo. Magi tiene dos paletas, NERV y EVA-01.
+Screenshots use sample data. Tap the title to change the theme; each tablet remembers its own. Magi has two palettes, NERV and EVA-01.
 
-### Modificar los temas
+### Editing themes
 
-`web/style.css` es la base (Magi); `web/bebop.css`, `web/ghost.css` (Kokaku) y `web/marea.css` cambian la distribución sobre el mismo marcado. En `web/app.js`:
-`THEMES` (marca, visualizador, tamaños del título) y `SYSTEM` (la página Sistema de cada tema). Probar uno sin guardarlo: `?theme=bebop`.
-Los fondos de Marea se generan abriendo `tools/marea/cuarto.html#botones` (o `sistema`, `audio`, `clima`, `vacio`) en Chromium.
-Fotos y licencias: `web/img/CREDITS.md`. No hay fotogramas ni personajes de las obras.
+`web/style.css` is the base (Magi). `web/bebop.css`, `web/ghost.css` (Kokaku) and `web/marea.css` change the layout on top of the same markup. In `web/app.js`, `THEMES` holds the brand, visualizer size and title sizes, and `SYSTEM` draws the System page of each theme. Add `?theme=bebop` to the address to try a theme without saving it.
 
-## Seguridad
+To regenerate the Marea backgrounds, open `tools/marea/cuarto.html#botones` (or `sistema`, `audio`, `clima`, `vacio`) in Chromium.
 
-- Escucha solo en la IP de Tailscale. No abre puertos en la LAN.
-- Solo acepta dispositivos de la misma cuenta de Tailscale. Los servidores etiquetados quedan fuera.
-- La tablet envía el ID del botón, nunca un comando.
-- Quien tenga la tablet desbloqueada puede usar el panel. Si se pierde, elimínala de la consola de Tailscale.
+Photos and licenses are listed in [web/img/CREDITS.md](web/img/CREDITS.md). The project contains no frames or characters from the original works and is not affiliated with their owners.
 
-## Diferencias en macOS
+## Differences on macOS
 
 | | Linux | macOS |
 |---|---|---|
-| Temperatura de CPU y núcleos | Sí | No (exige sudo) |
-| Música | Cualquier reproductor MPRIS | Music y Spotify |
-| Visualizador | Sí (`cava`) | No |
-| Escritorios | Escritorios y ventanas | Apps abiertas |
+| CPU temperature and cores | Yes | No (temperature needs sudo) |
+| Music | Any MPRIS player | Music and Spotify |
+| Visualizer | Yes (`cava`) | No |
+| Workspaces | Workspaces and windows | Open apps |
 
-macOS pide permiso de Automatización solo para controlar Music o Spotify y para el botón de modo oscuro. Pruebas: `python3 -m unittest discover -s tests`
+## Tests
+
+    python3 -m unittest discover -s tests

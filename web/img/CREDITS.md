@@ -1,15 +1,16 @@
-# Créditos de las imágenes
+# Image credits
 
-Todas están recortadas y recoloreadas. Las derivadas de obras CC BY-SA se comparten con la misma licencia.
+All images are cropped and recolored. Those derived from CC BY-SA works are shared under the same license.
+The screenshots in `docs/img` include some of these photos and follow their licenses.
 
-| Archivo | Origen | Licencia |
+| File | Source | License |
 |---|---|---|
-| sax.webp | «Colorful jazz concert», Jens Thekkeveettil | CC0 |
-| jupiter.webp | Jovian Tempest, NASA/JPL-Caltech/SwRI/MSSS | Dominio público |
+| sax.webp | "Colorful jazz concert", Jens Thekkeveettil | CC0 |
+| jupiter.webp | Jovian Tempest, NASA/JPL-Caltech/SwRI/MSSS | Public domain |
 | avion.webp | Fairey Swordfish, Alan Wilson | CC BY-SA 2.0 |
-| calle.webp | «Neon-lit city street at night reflected in a rain puddle», PattayaPatrol | CC BY-SA 4.0 |
-| patrulla.webp | «Hong Kong Harbour Night 2019-06-11», Benh LIEU SONG | CC BY-SA 4.0 |
-| amanecer.webp | «Victoria Harbour, Hong Kong at sunrise», Benh LIEU SONG | CC BY-SA 4.0 |
-| agua, lluvia, red | Originales del tema Kokaku | Propios |
-| marea-*.webp | Originales, generados con `tools/marea` | Propios |
-| tema-*.webp | Capturas del panel; incluyen sax y patrulla | Las de esas fotos |
+| calle.webp | "Neon-lit city street at night reflected in a rain puddle", PattayaPatrol | CC BY-SA 4.0 |
+| patrulla.webp | "Hong Kong Harbour Night 2019-06-11", Benh LIEU SONG | CC BY-SA 4.0 |
+| amanecer.webp | "Victoria Harbour, Hong Kong at sunrise", Benh LIEU SONG | CC BY-SA 4.0 |
+| agua, lluvia, red | Original, from the Kokaku theme | Own work |
+| marea-*.webp | Original, generated with `tools/marea` | Own work |
+| tema-*.webp | Panel screenshots; they include sax and patrulla | Same as those photos |

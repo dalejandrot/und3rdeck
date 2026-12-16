@@ -39,9 +39,9 @@ class Backend:
         self.proc_time = 0.0
         self.net_rate = Rate()
         m = re.search(r"model name\s*:\s*(.+)", _read("/proc/cpuinfo"))
-        self.cpu_model = re.sub(r"\s+\d+-Core Processor|\(R\)|\(TM\)", "", m.group(1)) if m else platform.machine()
-        osr = dict(re.findall(r'^(\w+)="?([^"\n]*)"?$', _read("/etc/os-release"), re.M))
-        self.os_name = osr.get("PRETTY_NAME", "Linux")
+        self.cpu_model = re.sub(r" \d{1,3}-Core Processor|\(R\)|\(TM\)", "", m.group(1)) if m else platform.machine()
+        osr = dict(line.split("=", 1) for line in _read("/etc/os-release").splitlines() if "=" in line)
+        self.os_name = osr.get("PRETTY_NAME", "Linux").strip('"')
         self.has_hypr = bool(shutil.which("hyprctl"))
         self.caps = {"spectrum": bool(shutil.which("cava")),
                      "spaces": "workspaces" if self.has_hypr else None}
@@ -213,10 +213,10 @@ class Backend:
         return bool(out) and out.strip() == "ok"
 
     def focus_space(self, sid):
-        return bool(re.match(r"^[1-9]\d{0,2}$", sid)) and self._focus("workspace", sid)
+        return bool(re.fullmatch(r"[1-9]\d{0,2}", sid)) and self._focus("workspace", sid)
 
     def focus_window(self, wid):
-        return bool(re.match(r"^0x[0-9a-f]+$", wid)) and self._focus("window", "address:" + wid)
+        return bool(re.fullmatch(r"0x[0-9a-f]{1,16}", wid)) and self._focus("window", "address:" + wid)
 
     def available(self, argv):
         return bool(shutil.which(argv[0]))

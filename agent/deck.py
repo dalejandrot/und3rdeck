@@ -176,10 +176,15 @@ class Deck:
         self.spectrum = Spectrum()
         self.buttons = {b["id"]: b for b in cfg["buttons"]}
         self.hosts = {"%s:%d" % (h, self.port) for h in (ts.ip, ts.name, ts.name.split(".")[0])}
-        self.origins = {"http://" + h for h in self.hosts}
+        # http a propósito: Tailscale ya cifra el tráfico entre equipos (WireGuard)
+        self.origins = {"http://" + h for h in self.hosts}  # NOSONAR(S5332)
+        peers = " ".join(sorted("http://" + urlparse(p["url"]).netloc for p in cfg.get("peers", [])))  # NOSONAR(S5332)
+        self.csp = ("default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: %s; "
+                    "connect-src 'self' %s; object-src 'none'; base-uri 'none'; form-action 'none'; "
+                    "frame-ancestors 'none'" % (peers, peers))
         for p in cfg.get("peers", []):
             u = urlparse(p["url"])  # vale abrir el otro equipo con nombre completo o corto
-            self.origins |= {"http://%s:%d" % (h, u.port or 80) for h in (u.hostname, u.hostname.split(".")[0])}
+            self.origins |= {"http://%s:%d" % (h, u.port or 80) for h in (u.hostname, u.hostname.split(".")[0])}  # NOSONAR(S5332)
 
     def _weather(self):
         c = self.cfg["weather"]
@@ -188,7 +193,7 @@ class Deck:
                "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max"
                % (float(c["lat"]), float(c["lon"])))
         try:
-            with urllib.request.urlopen(url, timeout=8) as r:
+            with urllib.request.urlopen(url, timeout=8) as r:  # nosec B310: https fijo, solo cambian dos números
                 d = json.load(r)
             return {"city": c["city"], "current": d["current"], "daily": d["daily"]}
         except (OSError, ValueError, KeyError) as e:
@@ -296,7 +301,12 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_header("Cache-Control", "no-store" if self.path.startswith("/api/") else "no-cache")
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("X-Frame-Options", "DENY")
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("Content-Security-Policy", self.deck.csp)
         super().end_headers()
+
+    def list_directory(self, path):
+        self.send_error(404)
 
     def _send(self, code, obj):
         body = json.dumps(obj, ensure_ascii=False).encode()
@@ -399,6 +409,17 @@ class Server(ThreadingHTTPServer):
     daemon_threads = True
 
 
+def healthy(cfg):
+    """El puerto responde en la IP de Tailscale (para el HEALTHCHECK de Docker)."""
+    try:
+        me = Tailscale()._query("status")["Self"]
+        ip = next(a for a in me["TailscaleIPs"] if ":" not in a)
+        socket.create_connection((ip, cfg["port"]), 3).close()
+        return True
+    except (OSError, http.client.HTTPException, ValueError, KeyError, TypeError, StopIteration):
+        return False
+
+
 def make_backend():
     if IS_MAC:
         from macos import Backend
@@ -410,7 +431,10 @@ def make_backend():
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--check", action="store_true", help="muestra qué detecta en este equipo y termina")
+    ap.add_argument("--health", action="store_true", help="termina con 0 si el agente está respondiendo")
     args = ap.parse_args()
+    if args.health:
+        sys.exit(0 if healthy(load_config()) else 1)
     cfg, backend = load_config(), make_backend()
     if args.check:
         backend.system()
@@ -431,8 +455,9 @@ def main():
             print("No se puede abrir el puerto todavía:", e, flush=True)
             time.sleep(5)
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
-    print("Und3rDeck en http://%s:%d" % (ts.name, cfg["port"]), flush=True)
-    srv.serve_forever()
+    print("Und3rDeck en http://%s:%d" % (ts.name, cfg["port"]), flush=True)  # NOSONAR(S5332)
+    # http a propósito: solo escucha en la IP de Tailscale, que ya cifra (WireGuard)
+    srv.serve_forever()  # NOSONAR(S5332)
 
 
 if __name__ == "__main__":
