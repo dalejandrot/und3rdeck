@@ -1,4 +1,4 @@
-# MAGI Deck
+# Und3rDeck
 
 Panel táctil con cuatro temas (Magi, Kokaku, Bebop y Marea) para controlar y vigilar equipos **Linux (Omarchy/Hyprland) y macOS** desde una
 Galaxy Tab A 8.0 con S Pen (SM-P205). Páginas: botones, sistema, audio, reloj y clima, escritorios.
@@ -19,10 +19,10 @@ Tocar el reloj = pantalla completa. Tocar el título = elegir tema. Magi tiene d
 
 ## Configurar
 
-`~/.config/magi-deck/deck.json` reemplaza, clave por clave, a `config/linux.json` o `config/macos.json`.
+`~/.config/und3rdeck/deck.json` reemplaza, clave por clave, a `config/linux.json` o `config/macos.json`.
 Para cambiar los botones, copia la lista `buttons` completa. `cmd` es una lista de argumentos, sin shell. `confirm: true` pide confirmación.
-Iconos: los nombres del objeto `I` en `web/app.js`. Después: `systemctl --user restart magi-deck`
-(en macOS, `launchctl kickstart -k gui/$(id -u)/local.magi-deck`).
+Iconos: los nombres del objeto `I` en `web/app.js`. Después: `systemctl --user restart und3rdeck`
+(en macOS, `launchctl kickstart -k gui/$(id -u)/local.und3rdeck`).
 
 ## Temas
 
@@ -59,5 +59,5 @@ macOS pide permiso de Automatización solo para controlar Music o Spotify y para
 ## En un servidor (und3rc0rp-2)
 
 `deploy/server/compose.yml` corre el agente en Docker, como base siempre encendida: sirve el panel y muestra las métricas del servidor.
-Los botones siguen viviendo en el agente de cada PC. Va en `~/magi-deck` del servidor, con `user/deck.json`:
+Los botones siguen viviendo en el agente de cada PC. Va en `~/und3rdeck` del servidor, con `user/deck.json`:
 `owner` (tu cuenta de Tailscale; obligatorio si el servidor está etiquetado), `peers` y `buttons: []`.

@@ -1,4 +1,4 @@
-/* MAGI Deck: cliente. Sin dependencias; sintaxis conservadora para el Chrome de una tablet de 2019. */
+/* Und3rDeck: cliente. Sin dependencias; sintaxis conservadora para el Chrome de una tablet de 2019. */
 (function () {
   "use strict";
   const $ = id => document.getElementById(id);
@@ -7,7 +7,7 @@
     ["time", "時刻", "Clima"], ["spaces", "作業", "Escritorios"]];
   // Cada tema: marca, lienzo del visualizador y tamaños posibles del título (el CSS está en style, bebop y ghost)
   const THEMES = {
-    nerv: { name: "Magi", brand: "<b>MAGI DECK</b><span class=\"jp\">指令本部</span>", color: "#050302", off: "回線断", spec: [1880, 200] },
+    nerv: { name: "Magi", brand: "<b>MAGI</b><span class=\"jp\">指令本部</span>", color: "#050302", off: "回線断", spec: [1880, 200] },
     ghost: { name: "Kokaku", brand: "<b class=\"jp\">攻殻</b><span>Deck</span>", color: "#081012", off: "切断", spec: [1640, 280], title: [112, 84, 60] },
     bebop: { name: "Bebop", brand: "<b>BEBOP</b>", color: "#12161e", off: "See you space cowboy...", spec: [740, 200], title: [290, 210, 140, 90, 66] },
     marea: { name: "Marea", brand: "<b>marea</b>", color: "#060811", off: "Marea baja", spec: [1180, 120], title: [104, 80, 58, 44] }
@@ -37,7 +37,8 @@
   const icon = n => '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="' + (I[n] || I.app) + '"/></svg>';
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
   const pad = n => (n < 10 ? "0" : "") + n;
-  const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
+  const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k) || localStorage.getItem(k.replace("und3rdeck.", "magi."));  // clave del nombre anterior
+    localStorage.setItem(k, v); } catch (e) { return null; } };
 
   let theme = "nerv", last = {}, base = location.origin, cfg = null, peers = [], page = 0, timer = 0, gen = 0, fails = 0, media = null, mediaAt = 0, volDrag = false, volHold = 0, es = null;
 
@@ -84,7 +85,7 @@
       if (!peers.length) {
         peers = [{ name: c.name, url: location.origin }].concat(c.peers.map(p => ({ name: p.name, url: p.url.replace(/\/$/, "") })).filter(p => p.url !== location.origin));
         drawHosts();
-        const last = store("magi.host");  // abrir con el último equipo elegido
+        const last = store("und3rdeck.host");  // abrir con el último equipo elegido
         if (last && last !== base && peers.some(p => p.url === last)) { base = last; paintHosts(); return connect(); }
       }
       cfg = c;
@@ -101,7 +102,7 @@
   $("hosts").addEventListener("click", e => {
     const b = e.target.closest("button");
     if (!b || b.dataset.url === base) return;
-    base = b.dataset.url; store("magi.host", base); cfg = null; fails = 0; media = null; last = {}; stopSpectrum();
+    base = b.dataset.url; store("und3rdeck.host", base); cfg = null; fails = 0; media = null; last = {}; stopSpectrum();
     ["buttons", "system", "spaces"].forEach(i => { $(i).innerHTML = ""; });
     $("offline").hidden = true; paintHosts(); renderMedia(null); poll();
   });
@@ -118,7 +119,7 @@
     sections.forEach((s, k) => { s.classList.toggle("on", k === page); s.classList.toggle("leaving", k === old && k !== page); });
     setTimeout(() => sections.forEach(s => s.classList.remove("leaving")), 320);
     tabs.forEach((b, k) => b.classList.toggle("on", k === page));
-    store("magi.page", page); startSpectrum(); poll();
+    store("und3rdeck.page", page); startSpectrum(); poll();
   }
   let scale = 1, drag = null, swiped = false;
   function fit() {
@@ -395,15 +396,15 @@
   };
   $("themes").onclick = e => {
     const b = e.target.closest("[data-theme]");
-    if (b) { setTheme(b.dataset.theme); store("magi.theme", theme); }
+    if (b) { setTheme(b.dataset.theme); store("und3rdeck.theme", theme); }
     if (b || !e.target.closest(".tc")) $("themes").hidden = true;
   };
-  setTheme(q.get("theme") || store("magi.theme"));
+  setTheme(q.get("theme") || store("und3rdeck.theme"));
   if (document.fonts) document.fonts.addEventListener("loadingdone", fitTitle);
   $("clock").onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else root.requestFullscreen().catch(() => toast("Este navegador no permite pantalla completa")); };
   document.addEventListener("visibilitychange", () => { startSpectrum(); poll(); });
   addEventListener("contextmenu", e => e.preventDefault());
   setInterval(pingPeers, 15000); setTimeout(pingPeers, 1500);
   const want = PAGES.findIndex(p => p[0] === q.get("page"));
-  go(want >= 0 ? want : Number(store("magi.page")) || 0);
+  go(want >= 0 ? want : Number(store("und3rdeck.page")) || 0);
 })();

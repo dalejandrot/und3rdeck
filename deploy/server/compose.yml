@@ -1,10 +1,10 @@
 # Base siempre encendida en un servidor Linux sin escritorio.
-name: magi-deck
+name: und3rdeck
 
 services:
   deck:
     image: python:3.14.9-alpine3.24
-    container_name: magi-deck
+    container_name: und3rdeck
     command: ["python", "-u", "/app/agent/deck.py"]
     network_mode: host         # escuchar en la IP de Tailscale y medir la red del equipo
     pid: host                  # ver los procesos del equipo
@@ -16,7 +16,7 @@ services:
       - ./agent:/app/agent:ro
       - ./web:/app/web:ro
       - ./config:/app/config:ro
-      - ./user:/config/.config/magi-deck:ro          # deck.json: owner, peers, buttons
+      - ./user:/config/.config/und3rdeck:ro          # deck.json: owner, peers, buttons
       - /var/run/tailscale:/var/run/tailscale:ro     # identidad de quien se conecta
       - /etc/os-release:/etc/os-release:ro
     read_only: true

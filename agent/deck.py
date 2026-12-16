@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MAGI Deck: agente que corre en cada equipo y sirve el panel a la tablet.
+"""Und3rDeck: agente que corre en cada equipo y sirve el panel a la tablet.
 
 Seguridad:
 - Escucha solo en la IP de Tailscale de este equipo, nunca en la LAN.
@@ -32,7 +32,7 @@ from common import run  # noqa: E402
 ROOT = os.path.dirname(HERE)
 WEB = os.path.join(ROOT, "web")
 IS_MAC = platform.system() == "Darwin"
-USER_CONFIG = os.path.expanduser("~/.config/magi-deck/deck.json")
+USER_CONFIG = os.path.expanduser("~/.config/und3rdeck/deck.json")
 BARS = 32
 
 
@@ -142,7 +142,7 @@ class Spectrum:
             if self.proc is None or self.proc.poll() is not None:
                 cfg = ("[general]\nbars=%d\nframerate=25\n[output]\nmethod=raw\nraw_target=/dev/stdout\n"
                        "data_format=ascii\nascii_max_range=100\nchannels=mono\n" % BARS)
-                fd, path = tempfile.mkstemp(prefix="magi-cava-")
+                fd, path = tempfile.mkstemp(prefix="und3rdeck-cava-")
                 with os.fdopen(fd, "w") as f:
                     f.write(cfg)
                 self.proc = subprocess.Popen(["cava", "-p", path], stdout=subprocess.PIPE,
@@ -431,7 +431,7 @@ def main():
             print("No se puede abrir el puerto todavía:", e, flush=True)
             time.sleep(5)
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
-    print("MAGI Deck en http://%s:%d" % (ts.name, cfg["port"]), flush=True)
+    print("Und3rDeck en http://%s:%d" % (ts.name, cfg["port"]), flush=True)
     srv.serve_forever()
 
 
