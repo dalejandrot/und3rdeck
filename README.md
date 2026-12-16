@@ -1,6 +1,6 @@
 # MAGI Deck
 
-Panel táctil con tres temas (Evangelion, Ghost in the Shell y Cowboy Bebop) para controlar y vigilar equipos **Linux (Omarchy/Hyprland) y macOS** desde una
+Panel táctil con cuatro temas (Magi, Kokaku, Bebop y Marea) para controlar y vigilar equipos **Linux (Omarchy/Hyprland) y macOS** desde una
 Galaxy Tab A 8.0 con S Pen (SM-P205). Páginas: botones, sistema, audio, reloj y clima, escritorios.
 
 Cada equipo corre el mismo agente (Python 3.9+, sin dependencias). La tablet abre uno y cambia entre equipos desde la barra superior.
@@ -15,7 +15,7 @@ Cada equipo corre el mismo agente (Python 3.9+, sin dependencias). La tablet abr
 Cada equipo debe nombrar a los demás: así aparecen en la barra y aceptan sus peticiones.
 
 En la tablet, con Tailscale activo: `http://<equipo>:7373`. Usar el nombre, no la IP, para poder cambiar de equipo.
-Tocar el reloj = pantalla completa. Tocar el título = elegir tema. Evangelion tiene dos paletas, NERV y EVA-01. Cada tablet recuerda el suyo, por equipo que abre.
+Tocar el reloj = pantalla completa. Tocar el título = elegir tema. Magi tiene dos paletas, NERV y EVA-01. Cada tablet recuerda el suyo, por equipo que abre.
 
 ## Configurar
 
@@ -26,8 +26,16 @@ Iconos: los nombres del objeto `I` en `web/app.js`. Después: `systemctl --user 
 
 ## Temas
 
-`web/style.css` es la base (Evangelion); `web/bebop.css` y `web/ghost.css` cambian la distribución sobre el mismo marcado. En `web/app.js`:
+| Tema | Inspiración |
+|---|---|
+| Magi | Evangelion |
+| Kokaku | Ghost in the Shell (1995) |
+| Bebop | Cowboy Bebop |
+| Marea | Original: un cuarto inundado lleno de monitores |
+
+`web/style.css` es la base (Magi); `web/bebop.css`, `web/ghost.css` (Kokaku) y `web/marea.css` cambian la distribución sobre el mismo marcado. En `web/app.js`:
 `THEMES` (marca, visualizador, tamaños del título) y `SYSTEM` (la página Sistema de cada tema). Probar uno sin guardarlo: `?theme=bebop`.
+Los fondos de Marea se generan abriendo `tools/marea/cuarto.html#botones` (o `sistema`, `audio`, `clima`, `vacio`) en Chromium.
 Fotos y licencias: `web/img/CREDITS.md`. No hay fotogramas ni personajes de las obras.
 
 ## Seguridad

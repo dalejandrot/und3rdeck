@@ -1,0 +1,37 @@
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{height:100%}
+body{min-height:100%;background:#141a2b;color:#dfe8ff;font:400 17px/1.5 "Red Hat Mono",monospace;overflow-x:hidden}
+main{max-width:1400px;margin:auto;padding:20px max(16px,3vw) 28px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-bottom:18px}
+h1{font:300 clamp(32px,4vw,46px)/1.05 "Red Hat Mono",monospace;flex:1 1 280px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #ff7a66;outline-offset:2px}
+#full{border:1.5px solid;min-height:44px;padding:0 18px}
+#tablet{background:#0e0b12;padding:clamp(8px,1.6vw,22px);border-radius:clamp(10px,2vw,28px);box-shadow:0 14px 30px rgba(0,0,0,.5)}
+#view{position:relative;width:100%;aspect-ratio:8/5;overflow:hidden;background:#000;touch-action:pan-y}
+#view:fullscreen{aspect-ratio:auto;width:100vw;height:100vh}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1200px;transform-origin:0 0;overflow:hidden;user-select:none;-webkit-user-select:none;line-height:1.15}
+.note{margin-top:14px}details{margin-top:6px;max-width:75ch}summary{cursor:pointer;min-height:32px}
+svg.ic{fill:none;stroke:currentColor;stroke-width:1.25;display:block}
+.a{position:absolute}.ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+
+.M{position:absolute;inset:0;background:#060811;color:#dfe8ff;font:400 32px/1.25 "Red Hat Mono",monospace;--c:#ff7a66;--d:#c0cff2}
+.M header{position:absolute;left:40px;right:40px;top:0;height:118px;display:flex;align-items:center}
+.M .brand{font-size:58px;font-weight:300;margin-right:56px}
+.M .hosts{flex:1;display:flex}.M .hosts button{height:90px;padding:0 22px;font-size:32px;color:var(--d)}.M .hosts .on{color:var(--c)}
+.M .clk{font-size:54px;font-weight:300}.M .clk small{font-size:30px;color:var(--d);margin-right:24px}
+.M .pg{position:absolute;left:0;right:0;top:118px;height:956px;background-size:100% 100%}
+.M .tabs{position:absolute;left:0;right:0;bottom:0;height:126px;display:flex;background:#0a0e1b}
+.M .tabs button{flex:1;font-size:34px;color:var(--d);border-top:4px solid #1e2945}.M .tabs .on{color:#fff;border-color:var(--c);background:linear-gradient(rgba(255,122,102,.2),transparent)}
+.s{position:absolute;overflow:hidden;text-align:left;color:#dfe8ff;text-shadow:0 0 14px rgba(120,165,255,.75);padding:14px 22px}
+.s:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(rgba(0,0,0,.2) 0 2px,transparent 2px 5px);pointer-events:none}
+.s>svg.g{position:absolute;left:0;right:0;bottom:0;width:100%;fill:none}
+.s .d{color:var(--d)}.s .big{font-weight:300;line-height:1.05}
+.b{text-align:center;padding:0}.b svg{width:104px;height:104px;margin:26px auto 8px;stroke-width:1.5;color:#a9c4ff}.b span{font-size:34px;white-space:nowrap}
+.b:active,.b.hit{background:#a9c4ff;color:#0a0e1b;text-shadow:none}.b:active svg,.b.hit svg{color:#0a0e1b}
+.hot{color:#ffb3a6;text-shadow:0 0 14px rgba(255,100,80,.8)}
+.ctl{display:flex;gap:20px}.ctl button{width:150px;height:130px;border:2px solid #5f7bbd;display:flex;align-items:center;justify-content:center}.ctl svg{width:70px;height:70px}.ctl .m{background:#a9c4ff;color:#0a0e1b;width:200px}
+.vol{position:absolute;left:150px;width:1500px;top:624px;height:96px;border-radius:48px;border:3px solid #7f92c4;background:linear-gradient(rgba(190,210,255,.28),rgba(20,28,55,.5) 35%,rgba(8,12,26,.6) 75%,rgba(150,175,235,.25));overflow:hidden;cursor:pointer}
+.vol i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(#ffd2c8,#ff7a66 30%,#c73a30 75%,#ff8c78);border-right:4px solid #fff}
+.w{display:block;width:calc(100% + 44px);margin:0 -22px;padding:14px 22px;text-align:left;border-top:2px solid #2e4170;min-height:104px;text-shadow:inherit}.w b{display:block;font-weight:500;font-size:34px}.w span{display:block;font-size:26px;color:#b8c8ee}.w.f{background:#a9c4ff;color:#0a0e1b;text-shadow:none}.w.f span{color:#1d2848}

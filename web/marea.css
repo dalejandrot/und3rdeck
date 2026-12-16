@@ -1,0 +1,66 @@
+/* Marea: tema original. La interfaz vive en los monitores de un cuarto inundado. Coral = activo o alerta. */
+@font-face { font-family: "RedHat"; font-weight: 300 700; src: url(fonts/RedHatMono.ttf) format("truetype"); }
+.theme-marea {
+  --bg: #060811; --panel: none; --line: #ff7a66; --line-dim: #3a4f86; --line-faint: rgba(169, 196, 255, .2);
+  --amber: #a9c4ff; --text: #dfe8ff; --text-dim: #c0cff2; --cyan: #a9c4ff; --ok: #a9c4ff; --ok-dim: #a9c4ff;
+  --warn: #ffd0a0; --deny: #ff7a66; --deny-dim: #ff7a66; --seg: #dfe8ff; --glow: 0 0 14px rgba(120, 165, 255, .75);
+}
+.theme-marea body, .theme-marea .seg { font: 400 32px/1.25 "RedHat", monospace; }
+.theme-marea #fx, .theme-marea .jp { display: none; }
+.theme-marea .seg { text-shadow: none; } .theme-marea .panel { border: 0; background: none; } .theme-marea .panel:before { display: none; }
+.theme-marea header { left: 40px; right: 40px; top: 0; height: 118px; border: 0; }
+.theme-marea .brand b { font: 300 58px "RedHat"; letter-spacing: 0; color: var(--text); }
+.theme-marea #hosts button { height: 90px; padding: 0 20px; border: 0; background: none; font: 400 32px "RedHat"; letter-spacing: 0; color: var(--text-dim); } .theme-marea #hosts button.on { background: none; color: var(--line); } .theme-marea #hosts i { border-radius: 50%; }
+.theme-marea .clock span:first-child { font: 400 30px "RedHat"; letter-spacing: 0; text-transform: none; color: var(--text-dim); } .theme-marea .clock .seg { font-size: 54px; font-weight: 300; }
+.theme-marea #pager { top: 118px; height: 956px; } .theme-marea .page { padding: 0; background-size: 100% 100%; }
+.theme-marea [data-page=deck] { background-image: url(img/marea-botones.webp); } .theme-marea [data-page=system] { background-image: url(img/marea-sistema.webp); }
+.theme-marea [data-page=audio] { background-image: url(img/marea-audio.webp); } .theme-marea [data-page=time] { background-image: url(img/marea-clima.webp); } .theme-marea [data-page=spaces] { background-image: url(img/marea-escritorios.webp); }
+.theme-marea #tabs { left: 0; right: 0; bottom: 0; height: 126px; background: #0a0e1b; }
+.theme-marea #tabs button { margin: 0; border: 0; border-top: 4px solid #1e2945; font: 400 34px "RedHat"; letter-spacing: 0; text-transform: none; color: var(--text-dim); } .theme-marea #tabs button.on { color: #fff; border-color: var(--line); background: linear-gradient(rgba(255, 122, 102, .2), transparent); }
+.theme-marea .empty { padding: 30px 50px; background: rgba(6, 8, 17, .92); border: 2px solid var(--line); color: var(--text); font-size: 38px; }
+
+/* Botones */
+.theme-marea #buttons { position: relative; margin: 0; }
+.theme-marea #buttons button { position: absolute; left: calc(82px + var(--c) * 364px); top: calc(36px + var(--r) * 290px); width: 300px; height: 214px; min-height: 0; margin: 0; border: 0; clip-path: none; background: none; color: var(--amber); }
+.theme-marea #buttons .ic { width: 104px; height: 104px; stroke-width: 1.5; } .theme-marea #buttons span { margin-top: 12px; font: 400 33px "RedHat"; letter-spacing: 0; white-space: nowrap; text-shadow: var(--glow); }
+.theme-marea #buttons button:active, .theme-marea #buttons .busy, .theme-marea #buttons .ok { background: var(--amber); color: var(--bg); } .theme-marea #buttons .err { background: var(--line); color: var(--bg); }
+.theme-marea #buttons button:active span, .theme-marea #buttons .busy span, .theme-marea #buttons .ok span, .theme-marea #buttons .err span { color: var(--bg); text-shadow: none; }
+
+/* Sistema */
+.crt { position: absolute; overflow: hidden; padding: 12px 22px; text-shadow: var(--glow); white-space: nowrap; }
+.crt em { display: flex; justify-content: space-between; font-style: normal; color: var(--text-dim); } .crt b { display: block; font-weight: 300; font-size: 80px; line-height: 88px; } .crt p { font-size: 27px; color: var(--text-dim); }
+.crt.main b { font-size: 190px; line-height: 200px; margin-left: -8px; } .crt.main p { font-size: 30px; } .crt.net b { font-size: 56px; line-height: 84px; }
+.crt .tr { position: absolute; left: 0; bottom: 0; width: 100%; fill: none; stroke: #8fb1ff; stroke-width: 3; opacity: .75; } .crt .ar { fill: rgba(143, 177, 255, .2); stroke: none; }
+.crt.hot b { color: #ffb3a6; } .crt.hot .tr { stroke: var(--line); } .crt.hot .ar { fill: rgba(255, 122, 102, .25); } .crt.mid b { color: var(--warn); }
+.crt .pr { display: flex; justify-content: space-between; line-height: 58px; } .theme-marea #cores { height: 140px; margin-top: 14px; } .theme-marea #cores i { background: #8fb1ff; } .theme-marea #cores i.hot { background: var(--line); }
+
+/* Audio */
+.theme-marea #art { left: 70px; top: 60px; width: 440px; height: 440px; } .theme-marea #cover { left: 6px; top: 6px; right: 6px; bottom: 6px; }
+.theme-marea #art:not(.has) #cover { background: radial-gradient(circle at 50% 46%, var(--line) 118px, transparent 120px); } .theme-marea #art:not(.has):after { content: ""; position: absolute; left: 6px; right: 6px; bottom: 6px; height: 200px; background: repeating-linear-gradient(#16244d 0, #16244d 34px, #8fb1ff 34px, #8fb1ff 38px); }
+.theme-marea #player { left: 654px; right: 92px; top: 54px; height: 360px; text-shadow: var(--glow); }
+.theme-marea .kick { font: 400 30px "RedHat"; letter-spacing: 0; text-transform: none; color: var(--text-dim); } .theme-marea .kick:first-letter { text-transform: uppercase; }
+.theme-marea #m-title { display: block; height: 126px; max-height: none; font: 300 104px/1.18 "RedHat"; letter-spacing: -.03em; } .theme-marea #m-artist { font: 400 34px/44px "RedHat"; margin: 0; height: 46px; }
+.theme-marea #m-progress { left: 620px; bottom: 36px; } .theme-marea .times { color: var(--text); }
+.theme-marea .controls { right: auto; bottom: 6px; } .theme-marea .controls button, .theme-marea .controls .main { flex: none; width: 160px; height: 124px; margin-right: 20px; border: 2px solid #5f7bbd; } .theme-marea .controls .main { width: 210px; background: var(--amber); color: var(--bg); } .theme-marea .controls svg { width: 70px; height: 70px; }
+.theme-marea #spec { left: 650px; right: auto; top: 410px; width: 1180px; height: 120px; padding: 0; } .theme-marea #spec canvas { width: 1180px; height: 120px; display: block; } .theme-marea #spec-off { top: 40px; font-size: 28px; }
+.theme-marea #vol { left: 40px; right: 60px; top: 604px; height: 136px; padding: 0; } .theme-marea #mute { color: var(--text); flex: none; } .theme-marea #vol.muted #mute { color: var(--line); }
+.theme-marea #vol-bar { height: 96px; padding: 0; margin: 0 30px 0 10px; border-radius: 48px; border: 3px solid #7f92c4; overflow: hidden; background: linear-gradient(rgba(190, 210, 255, .28), rgba(20, 28, 55, .9) 35%, rgba(8, 12, 26, .95) 75%, rgba(60, 75, 120, .9)); }
+.theme-marea #vol-bar i { margin: 0 -1px 0 0; background: none; } .theme-marea #vol-bar i.on { background: linear-gradient(#ffd2c8, #ff7a66 30%, #c73a30 75%, #ff8c78); } .theme-marea #vol.muted #vol-bar i.on { background: #4a5780; }
+.theme-marea #vol-val { width: 210px; font: 300 80px "RedHat"; }
+
+/* Clima */
+.theme-marea #bigclock { left: 70px; top: 50px; width: 1120px; height: 500px; display: block; padding: 10px 34px; text-shadow: var(--glow); } .theme-marea #big-time { font-size: 330px; font-weight: 300; line-height: 350px; letter-spacing: -.06em; text-shadow: var(--glow); } .theme-marea #big-date { font: 400 46px "RedHat"; letter-spacing: 0; text-transform: none; margin: 14px 0 0 10px; }
+.theme-marea #now { left: 1310px; right: auto; top: 50px; width: 540px; height: 500px; padding: 18px 30px; text-shadow: var(--glow); } .theme-marea #now .row { flex-direction: row-reverse; } .theme-marea #now .row b { font: 300 170px/210px "RedHat"; letter-spacing: -.05em; } .theme-marea #now .row svg { width: 150px; height: 150px; } .theme-marea #now p { font: 400 32px/50px "RedHat"; }
+.theme-marea #week { left: 62px; right: auto; top: 652px; width: 1788px; height: 186px; } .theme-marea #week .panel { flex: none; width: 216px; margin-right: 46px; padding: 8px 14px; text-align: left; font: 400 26px/34px "RedHat"; color: var(--text-dim); text-shadow: var(--glow); }
+.theme-marea #week .dn { text-transform: none; } .theme-marea #week b { font: 300 68px/76px "RedHat"; } .theme-marea #week svg { position: absolute; right: 8px; top: 8px; width: 56px; height: 56px; margin: 0; } .theme-marea #week .mn { float: left; margin-right: 14px; } .theme-marea #week .rain { color: var(--text-dim); font-size: 23px; white-space: nowrap; }
+
+/* Escritorios: cada monitor se arma con el mismo marco, así cabe cualquier cantidad */
+.theme-marea #spaces { padding: 30px 20px 0 60px; }
+.theme-marea #spaces .ws { height: 680px; min-width: 340px; margin-right: 16px; border: 26px solid transparent; border-image: url(img/marea-monitor.webp) 26 fill / 26px stretch; text-shadow: var(--glow); }
+.theme-marea #spaces .num, .theme-marea #spaces .ws.on .num { height: 160px; padding: 0 20px; border: 0; background: none; text-align: left; white-space: nowrap; font: 300 130px/150px "RedHat"; color: var(--text); } .theme-marea #spaces .ws.on .num { color: #ff9a88; }
+.theme-marea #spaces .win { min-height: 108px; padding: 14px 20px; border: 0; border-top: 2px solid #2e4170; } .theme-marea #spaces .win b { font: 500 33px/42px "RedHat"; color: var(--text); } .theme-marea #spaces .win span { font: 400 25px/34px "RedHat"; color: var(--text-dim); }
+.theme-marea #spaces .win.focus { background: var(--amber); text-shadow: none; } .theme-marea #spaces .win.focus b { color: var(--bg); } .theme-marea #spaces .win.focus span { color: #1d2848; } .theme-marea #spaces button:active { background: rgba(255, 122, 102, .5); }
+
+/* Capas */
+.theme-marea #toast { color: var(--bg); font: 500 34px "RedHat"; } .theme-marea #offline { background: rgba(6, 8, 17, .94); } .theme-marea #off-art { display: block; font: 300 150px/1.2 "RedHat"; } .theme-marea #offline b { font: 400 60px "RedHat"; letter-spacing: 0; color: var(--text); }
+.theme-marea #confirm .box { border: 3px solid #5f7bbd; } .theme-marea #confirm p { font: 300 52px "RedHat"; } .theme-marea #confirm button { font: 400 40px "RedHat"; letter-spacing: 0; } .theme-marea #cf-yes { color: var(--bg); }

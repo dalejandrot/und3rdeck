@@ -11,4 +11,5 @@ Todas están recortadas y recoloreadas. Las derivadas de obras CC BY-SA se compa
 | patrulla.webp | «Hong Kong Harbour Night 2019-06-11», Benh LIEU SONG | CC BY-SA 4.0 |
 | amanecer.webp | «Victoria Harbour, Hong Kong at sunrise», Benh LIEU SONG | CC BY-SA 4.0 |
 | agua, lluvia, red | Originales del tema Kokaku | Propios |
+| marea-*.webp | Originales, generados con `tools/marea` | Propios |
 | tema-*.webp | Capturas del panel; incluyen sax y patrulla | Las de esas fotos |

@@ -7,9 +7,10 @@
     ["time", "時刻", "Clima"], ["spaces", "作業", "Escritorios"]];
   // Cada tema: marca, lienzo del visualizador y tamaños posibles del título (el CSS está en style, bebop y ghost)
   const THEMES = {
-    nerv: { name: "Evangelion", brand: "<b>MAGI DECK</b><span class=\"jp\">指令本部</span>", color: "#050302", off: "回線断", spec: [1880, 200] },
-    ghost: { name: "Ghost in the Shell", brand: "<b class=\"jp\">攻殻</b><span>Deck</span>", color: "#081012", off: "切断", spec: [1640, 280], title: [112, 84, 60] },
-    bebop: { name: "Cowboy Bebop", brand: "<b>BEBOP</b>", color: "#12161e", off: "See you space cowboy...", spec: [740, 200], title: [290, 210, 140, 90, 66] }
+    nerv: { name: "Magi", brand: "<b>MAGI DECK</b><span class=\"jp\">指令本部</span>", color: "#050302", off: "回線断", spec: [1880, 200] },
+    ghost: { name: "Kokaku", brand: "<b class=\"jp\">攻殻</b><span>Deck</span>", color: "#081012", off: "切断", spec: [1640, 280], title: [112, 84, 60] },
+    bebop: { name: "Bebop", brand: "<b>BEBOP</b>", color: "#12161e", off: "See you space cowboy...", spec: [740, 200], title: [290, 210, 140, 90, 66] },
+    marea: { name: "Marea", brand: "<b>marea</b>", color: "#060811", off: "Marea baja", spec: [1180, 120], title: [104, 80, 58, 44] }
   };
   THEMES.eva01 = Object.assign({}, THEMES.nerv, { color: "#0d0d0d" });
   const PARTS = { deck: "", system: "system", audio: "audio", time: "weather", spaces: "spaces" };
@@ -223,6 +224,24 @@
         '<div class="ro net" style="left:1414px;top:704px"><em>RED<span class="jp">通信</span></em><b>↓ ' + bps(s.net.rx) + '</b><p class="ell">↑ ' + bps(s.net.tx) + " · encendido " + uptime(s) + "</p></div>";
     }
   };
+  /* Marea: cada lectura en su monitor. Las posiciones son las del fondo (tools/marea/escena.js) */
+  const past = {};  // últimas lecturas de cada equipo, para las gráficas
+  function trend(k, p, w, h) {
+    const a = past[base + k] = (past[base + k] || []).concat(p).slice(-60);
+    if (a.length < 2) return "";
+    const pts = a.map((v, i) => (w - (a.length - 1 - i) * w / 59).toFixed(1) + " " + (h - 3 - v / 100 * (h - 6)).toFixed(1));
+    return '<svg class="tr" viewBox="0 0 ' + w + " " + h + '" style="height:' + h + 'px"><path class="ar" d="M' + pts[0].split(" ")[0] + " " + h + "L" + pts.join("L") + "L" + w + " " + h + 'Z"/><path d="M' + pts.join("L") + '"/></svg>';
+  }
+  SYSTEM.marea = s => {
+    const M = metrics(s), c = s.cpu.cores;
+    const crt = (x, y, w, h, html, cls) => '<div class="crt ' + (cls || "") + '" style="left:' + x + "px;top:" + y + "px;width:" + w + "px;height:" + h + 'px">' + html + "</div>";
+    const small = (i, x, y) => crt(x, y, 430, 216, (M[i].p == null ? "" : trend(M[i].t, M[i].p, 430, 70)) + "<em>" + M[i].t + "</em><b>" + M[i].value + '</b><p class="ell">' + esc(M[i].small || M[i].sub) + "</p>", M[i].lv);
+    return crt(62, 44, 760, 470, trend("CPU", M[0].p, 760, 170) + "<em>CPU</em><b>" + M[0].value + '</b><p class="ell">' + esc([M[0].small, s.coolant ? "líquido " + deg(s.coolant) : "", s.cpu.model].filter(Boolean).join(" · ")) + "</p>", "main " + M[0].lv) +
+      small(1, 900, 44) + small(2, 1420, 44) + small(3, 900, 330) + small(4, 1420, 330) +
+      crt(62, 596, 760, 226, "<em>" + (c.length ? "Núcleos · " + c.length : esc(s.os)) + "<span>Encendido " + uptime(s) + '</span></em><div id="cores">' + c.map(v => "<i" + (v >= 90 ? ' class="hot"' : "") + ' style="height:' + Math.max(3, v) + '%"></i>').join("") + "</div>") +
+      crt(900, 616, 430, 206, "<em>Red</em><b>↓ " + bps(s.net.rx) + "</b><p>↑ " + bps(s.net.tx) + "</p>", "net") +
+      crt(1420, 616, 430, 206, s.procs.slice(0, 3).map(p => '<div class="pr"><span class="ell">' + esc(p.name) + "</span><span>" + Math.round(p.cpu) + "%</span></div>").join(""));
+  };
   const skin = () => theme === "eva01" ? "nerv" : theme;
   function renderSystem(s) { if (s) $("system").innerHTML = SYSTEM[skin()](s); }
 
@@ -300,7 +319,7 @@
       for (let i = 0; i < n; i++) {
         shown[i] = Math.max(v[i] || 0, (shown[i] || 0) - 7);
         if (skin() === "bebop") { const y = Math.max(4, shown[i] / 100 * cv.height); cx.fillStyle = on; cx.fillRect(i * w + 3, cv.height - y, w - 6, y); continue; }
-        if (skin() === "ghost") {
+        if (skin() === "ghost" || skin() === "marea") {
           const next = shown[i + 1] || 0, mid = cv.height * .6; cx.fillStyle = on;
           for (let j = 0; j < 3; j++) { const y = 3 + (shown[i] + (next - shown[i]) * j / 3) / 100 * mid * .96; cx.fillRect(i * w + j * w / 3, mid - y, 5, y * 1.6); }
           continue;
@@ -367,7 +386,7 @@
     if (cfg) Object.keys(last).forEach(k => render(k, last[k]));
   }
   // Evangelion conserva sus dos paletas: NERV y EVA-01
-  $("theme-list").innerHTML = ["nerv", "ghost", "bebop"].map(t => '<div class="tc" data-for="' + t + '"><button data-theme="' + t + '"><img src="img/tema-' + t + '.webp" alt="" loading="lazy"><b>' + THEMES[t].name + "</b></button>" +
+  $("theme-list").innerHTML = ["nerv", "ghost", "bebop", "marea"].map(t => '<div class="tc" data-for="' + t + '"><button data-theme="' + t + '"><img src="img/tema-' + t + '.webp" alt="" loading="lazy"><b>' + THEMES[t].name + "</b></button>" +
     (t === "nerv" ? '<div class="pal"><button data-theme="nerv">NERV</button><button data-theme="eva01">EVA-01</button></div>' : "") + "</div>").join("");
   $("brand").onclick = () => {
     document.querySelectorAll(".tc").forEach(c => c.classList.toggle("on", c.dataset.for === skin()));
