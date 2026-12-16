@@ -1,0 +1,23 @@
+{
+  "port": 7373,
+  "name": "",
+  "weather": { "city": "Bogotá", "lat": 4.61, "lon": -74.08 },
+  "peers": [],
+  "buttons": [
+    { "id": "terminal", "label": "Terminal", "icon": "terminal", "cmd": ["omarchy-launch-terminal"] },
+    { "id": "browser", "label": "Navegador", "icon": "globe", "cmd": ["omarchy-launch-browser"] },
+    { "id": "code", "label": "VS Code", "icon": "code", "cmd": ["omarchy-launch-or-focus", "VSCode", "uwsm-app -- code"] },
+    { "id": "files", "label": "Archivos", "icon": "folder", "cmd": ["omarchy-launch-files"] },
+    { "id": "obsidian", "label": "Obsidian", "icon": "gem", "cmd": ["omarchy-launch-or-focus", "obsidian", "uwsm-app -- obsidian"] },
+    { "id": "claude", "label": "Claude Code", "icon": "spark", "cmd": ["omarchy-agent", "--agent", "claude", "--app-id=org.omarchy.claude"] },
+    { "id": "discord", "label": "Discord", "icon": "chat", "cmd": ["gtk-launch", "Discord"] },
+    { "id": "whatsapp", "label": "WhatsApp", "icon": "phone", "cmd": ["gtk-launch", "WhatsApp"] },
+    { "id": "obs", "label": "OBS", "icon": "record", "cmd": ["omarchy-launch-or-focus", "obs", "uwsm-app -- obs"] },
+    { "id": "steam", "label": "Steam", "icon": "game", "cmd": ["omarchy-launch-or-focus", "steam", "uwsm-app -- steam"] },
+    { "id": "shot", "label": "Captura", "icon": "camera", "cmd": ["omarchy-capture-screenshot", "fullscreen", "save"] },
+    { "id": "mic", "label": "Micrófono", "icon": "mic", "cmd": ["omarchy-audio-input-mute"] },
+    { "id": "output", "label": "Salida audio", "icon": "speaker", "cmd": ["omarchy-audio-output-switch"] },
+    { "id": "night", "label": "Luz nocturna", "icon": "moon", "cmd": ["omarchy-toggle-nightlight"] },
+    { "id": "lock", "label": "Bloquear", "icon": "lock", "confirm": true, "cmd": ["omarchy-system-lock"] }
+  ]
+}

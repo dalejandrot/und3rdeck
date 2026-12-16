@@ -1,0 +1,90 @@
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{height:100%}
+body{min-height:100%;font:500 17px/1.5 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.01em;transition:background .3s;overflow-x:hidden}
+body.b{--ground:#d9553f;--on:#12161e;background:var(--ground);color:var(--on)}
+body.g{--ground:#12393a;--on:#cfe5de;background:var(--ground);color:var(--on)}
+main{max-width:1400px;margin:auto;padding:20px max(16px,3vw) 28px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-bottom:18px}
+h1{font:400 clamp(30px,4vw,44px)/1.05 Anton,Impact,sans-serif;flex:1 1 300px}
+.g h1{font:300 clamp(30px,4vw,44px)/1.05 "Saira Condensed",sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.sw{display:flex;border:2px solid var(--on)}
+.sw button,#full{min-height:44px;padding:0 16px;font-size:18px;font-weight:600}
+.sw .on{background:var(--on);color:var(--ground)}
+#full{border:2px solid var(--on)}
+#tablet{background:#0a0b0d;padding:clamp(8px,1.6vw,22px);border-radius:clamp(10px,2vw,28px);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+#view{position:relative;width:100%;aspect-ratio:8/5;overflow:hidden;background:#000;touch-action:pan-y}
+#view:fullscreen{aspect-ratio:auto;width:100vw;height:100vh}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1200px;transform-origin:0 0;overflow:hidden;user-select:none;-webkit-user-select:none;line-height:1.1;letter-spacing:0}
+.note{margin-top:14px}details{margin-top:6px;max-width:75ch}summary{cursor:pointer;min-height:32px}
+svg.ic{fill:none;stroke:currentColor;stroke-width:1.7;display:block}
+.a{position:absolute}.ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ================= BEBOP ================= */
+.B{position:absolute;inset:0;background:#12161e;color:#e3d5b8;font:600 30px/1.1 "Barlow Condensed",sans-serif;--ink:#12161e;--cream:#e3d5b8;--mus:#e8a93a;--red:#d9553f;--blue:#4c8ccc}
+.B .an{font-family:Anton,Impact,sans-serif;font-weight:400}
+.B header{position:absolute;left:0;right:0;top:0;height:112px;display:flex;align-items:stretch}
+.B .brand{width:380px;background:var(--mus);color:var(--ink);font:400 78px/112px Anton,Impact,sans-serif;padding-left:28px;overflow:hidden}
+.B .hosts{flex:1;display:flex;padding-left:20px}
+.B .hosts button{padding:0 34px;font:400 44px "Bebas Neue",Anton,sans-serif;color:#a89c84}
+.B .hosts .on{color:var(--cream);box-shadow:inset 0 -10px var(--red)}
+.B .clk{font:400 78px/112px Anton,Impact,sans-serif;padding-right:28px}
+.B .clk small{font:400 40px "Bebas Neue",sans-serif;margin-right:26px;vertical-align:10px;color:#a89c84}
+.B .tabs{position:absolute;left:0;right:0;bottom:0;height:120px;display:flex}
+.B .tabs button{flex:1;text-align:left;padding:8px 24px 0;font:400 52px/1 "Bebas Neue",Anton,sans-serif;color:#a89c84;border-left:6px solid #1c222c;background:#1c222c;margin-left:6px}
+.B .tabs button:first-child{margin-left:0}
+.B .tabs .on{background:var(--cream);color:var(--ink);border-color:var(--red);border-left-width:22px}
+.B .pg{position:absolute;left:0;right:0;top:118px;height:956px;overflow:hidden}
+.B .mus{background:var(--mus);color:var(--ink)}.B .red{background:var(--red);color:var(--ink)}.B .blue{background:var(--blue);color:var(--ink)}.B .cream{background:var(--cream);color:var(--ink)}.B .dark{background:#222a37;color:var(--cream)}
+.B .btns{position:absolute;left:392px;right:0;top:0;bottom:0;display:grid;grid-template:repeat(3,1fr)/repeat(5,1fr);gap:6px}
+.B .btns button{position:relative;text-align:left;overflow:hidden}
+.B .btns svg{position:absolute;right:20px;top:20px;width:150px;height:150px;stroke-width:1.9}
+.B .btns span{position:absolute;left:20px;bottom:14px;right:8px;font:400 50px/1.02 Anton,Impact,sans-serif}
+.B .btns button:active,.B .btns .hit{background:#f8efda;color:var(--red)}
+.B .row{position:absolute;left:0;width:1290px;height:186px;background:#d1c2a2;color:var(--ink);overflow:hidden}
+.B .row i{position:absolute;left:0;top:0;bottom:0}
+.B .row b{position:absolute;left:28px;top:0;font:400 150px/186px Anton,Impact,sans-serif}
+.B .row s{position:absolute;right:30px;top:22px;text-decoration:none;font:400 112px/142px Anton,Impact,sans-serif}
+.B .row u{position:absolute;left:440px;top:52px;text-decoration:none;font-size:36px;line-height:42px}
+.B .vinyl{position:absolute;border-radius:50%;background:repeating-radial-gradient(circle,#0c0f14 0 5px,#1b212b 6px 8px)}
+.B .shine{position:absolute;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 8%,rgba(227,213,184,.2) 13%,transparent 18% 58%,rgba(227,213,184,.2) 63%,transparent 68%)}
+.B .label{position:absolute;border-radius:50%;background:var(--mus);color:var(--ink);text-align:center}
+.spin{animation:sp 5.4s linear infinite}.paused .spin{animation-play-state:paused}@keyframes sp{to{transform:rotate(1turn)}}
+.B .ctl{display:flex;gap:6px}.B .ctl button{flex:1;display:flex;align-items:center;justify-content:center}.B .ctl svg{width:96px;height:96px;fill:currentColor}
+.B .card{position:absolute;top:34px;background:var(--cream);color:var(--ink);overflow:hidden}
+.B .card h3{font:400 190px/190px Anton,Impact,sans-serif;padding:0 24px;height:214px}
+.B .card h3 small{float:right;font:400 40px/1 "Bebas Neue",sans-serif;margin-top:26px}
+.B .card button{display:block;width:100%;text-align:left;padding:17px 24px;border-top:4px solid var(--ink);min-height:122px}
+.B .card b{display:block;font:400 46px/1.1 "Bebas Neue",Anton,sans-serif}.B .card span{display:block;font-size:30px}
+.B .card .f{background:var(--ink);color:var(--mus)}
+
+/* ================= GHOST ================= */
+.G{position:absolute;inset:0;background:#081012;color:#cfe5de;font:500 30px/1.15 "Saira Condensed","Arial Narrow",sans-serif;--t:#3fe0c0;--v:#b794f6;--dim:#86aaa2;--ln:rgba(63,224,192,.38)}
+.G .jp{font-family:"Zen Kaku Gothic New","Noto Sans CJK JP",sans-serif;font-weight:900}
+.G .bg{position:absolute;inset:0;background-size:cover}.G .sh{position:absolute;inset:0}
+.G header{position:absolute;left:36px;right:36px;top:0;height:108px;display:flex;align-items:center;border-bottom:2px solid var(--ln)}
+.G .brand{font-size:54px;letter-spacing:4px;margin-right:56px;color:#e4f4ee}.G .brand span{font:300 46px "Saira Condensed";margin-left:16px;letter-spacing:1px}
+.G .hosts{flex:1;display:flex;gap:44px}.G .hosts button{height:80px;font-size:34px;color:var(--dim)}
+.G .hosts button:before{content:"";display:inline-block;width:18px;height:20px;margin-right:14px;background:currentColor;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.G .hosts .on{color:var(--t)}
+.G .clk{font-size:60px;font-weight:300}.G .clk small{font-size:32px;font-weight:500;color:var(--dim);margin-right:26px}
+.G .tabs{position:absolute;left:36px;right:36px;bottom:0;height:118px;display:flex;border-top:2px solid var(--ln)}
+.G .tabs button{flex:1;font-size:34px;color:var(--dim);position:relative}.G .tabs .jp{font-size:36px;margin-right:16px}
+.G .tabs .on{color:#e4f4ee}.G .tabs .on:before{content:"";position:absolute;left:0;right:0;top:-5px;height:8px;background:var(--t)}
+.G .pg{position:absolute;left:0;right:0;top:118px;height:956px}
+.G .hex{position:absolute;width:326px;height:376px;color:#e4f4ee}
+.G .hex>svg:first-child{position:absolute;inset:0;width:100%;height:100%;fill:rgba(8,20,22,.8);stroke:var(--t);stroke-width:2.5}
+.G .hex .ic{position:absolute;left:105px;top:86px;width:116px;height:116px;color:var(--t);stroke-width:1.1}
+.G .hex span{position:absolute;left:20px;right:20px;top:226px;text-align:center;font-size:40px}
+.G .hex:active>svg:first-child,.G .hex.hit>svg:first-child{fill:var(--t)}.G .hex:active,.G .hex.hit,.G .hex:active .ic,.G .hex.hit .ic{color:#081012}
+.G .ro{position:absolute;width:470px;height:210px;border-top:2px solid var(--t);padding-top:12px}
+.G .ro em{font-style:normal;font-size:32px;color:var(--dim);display:flex;justify-content:space-between}.G .ro em .jp{color:var(--t)}
+.G .ro b{font-weight:200;font-size:112px;line-height:1.05;color:#e4f4ee}.G .ro small{font-size:34px;margin-left:16px;color:var(--dim)}
+.G .ctl{display:flex;gap:40px}.G .ctl button{width:150px;height:150px;border:2.5px solid var(--t);border-radius:50%;color:#e4f4ee;display:flex;align-items:center;justify-content:center;background:rgba(8,16,18,.6)}.G .ctl svg{width:70px;height:70px;stroke-width:1.3}
+.G .ctl .m{background:var(--t);color:#081012}
+.G .win{position:absolute;left:44px;right:0;height:112px;text-align:left;padding:14px 20px;background:rgba(8,18,20,.84);border:2px solid var(--ln)}
+.G .win b{display:block;font-weight:600;font-size:38px;color:#e4f4ee}.G .win span{display:block;font-size:28px;color:#a3c4bc}
+.G .win.f{border-color:var(--v);background:rgba(52,38,84,.9)}.G .win.f span{color:#d2bcff}
+.G text{font-family:"Saira Condensed",sans-serif}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}body{transition:none}}

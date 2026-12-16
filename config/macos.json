@@ -1,0 +1,23 @@
+{
+  "port": 7373,
+  "name": "",
+  "weather": { "city": "Bogotá", "lat": 4.61, "lon": -74.08 },
+  "peers": [],
+  "buttons": [
+    { "id": "terminal", "label": "Terminal", "icon": "terminal", "cmd": ["open", "-a", "Terminal"] },
+    { "id": "browser", "label": "Safari", "icon": "globe", "cmd": ["open", "-a", "Safari"] },
+    { "id": "code", "label": "VS Code", "icon": "code", "cmd": ["open", "-a", "Visual Studio Code"] },
+    { "id": "files", "label": "Finder", "icon": "folder", "cmd": ["open", "-a", "Finder"] },
+    { "id": "obsidian", "label": "Obsidian", "icon": "gem", "cmd": ["open", "-a", "Obsidian"] },
+    { "id": "claude", "label": "Claude", "icon": "spark", "cmd": ["open", "-a", "Claude"] },
+    { "id": "slack", "label": "Slack", "icon": "chat", "cmd": ["open", "-a", "Slack"] },
+    { "id": "whatsapp", "label": "WhatsApp", "icon": "phone", "cmd": ["open", "-a", "WhatsApp"] },
+    { "id": "obs", "label": "OBS", "icon": "record", "cmd": ["open", "-a", "OBS"] },
+    { "id": "music", "label": "Música", "icon": "music", "cmd": ["open", "-a", "Music"] },
+    { "id": "shot", "label": "Captura", "icon": "camera", "cmd": ["open", "-a", "Screenshot"] },
+    { "id": "spotify", "label": "Spotify", "icon": "speaker", "cmd": ["open", "-a", "Spotify"] },
+    { "id": "monitor", "label": "Monitor", "icon": "pulse", "cmd": ["open", "-a", "Activity Monitor"] },
+    { "id": "dark", "label": "Modo oscuro", "icon": "moon", "cmd": ["osascript", "-e", "tell application \"System Events\" to tell appearance preferences to set dark mode to not dark mode"] },
+    { "id": "lock", "label": "Apagar pantalla", "icon": "lock", "confirm": true, "cmd": ["pmset", "displaysleepnow"] }
+  ]
+}

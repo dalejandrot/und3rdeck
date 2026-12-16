@@ -1,0 +1,104 @@
+/* Ghost in the Shell (1995): líneas finas, hexágonos y la ciudad al fondo. Coral en una lectura = alerta. */
+@font-face { font-family: "Saira"; font-weight: 200; src: url(fonts/SairaCondensed-ExtraLight.ttf) format("truetype"); }
+@font-face { font-family: "Saira"; font-weight: 300; src: url(fonts/SairaCondensed-Light.ttf) format("truetype"); }
+@font-face { font-family: "Saira"; font-weight: 500; src: url(fonts/SairaCondensed-Medium.ttf) format("truetype"); }
+@font-face { font-family: "Saira"; font-weight: 600; src: url(fonts/SairaCondensed-SemiBold.ttf) format("truetype"); }
+@font-face { font-family: "ZenKaku"; src: url(fonts/ZenKakuGothicNew-Black-subset.ttf) format("truetype"); }
+.theme-ghost {
+  --bg: #081012; --panel: rgba(8, 18, 20, .84); --line: #3fe0c0; --line-dim: rgba(63, 224, 192, .38); --line-faint: rgba(207, 229, 222, .28);
+  --amber: #3fe0c0; --text: #cfe5de; --text-dim: #a3c4bc; --cyan: #7ff3e6; --ok: #3fe0c0; --ok-dim: #3fe0c0;
+  --warn: #f2d28a; --deny: #ff7088; --deny-dim: #ff7088; --seg: #fff; --hi: #e4f4ee; --vio: #b794f6;
+}
+.theme-ghost body { font: 500 30px/1.15 "Saira", sans-serif; }
+.theme-ghost #fx { display: none; }
+.theme-ghost .jp { font-family: "ZenKaku", "Noto Sans CJK JP", sans-serif; }
+.theme-ghost .seg { font-family: "Saira"; font-weight: 300; text-shadow: none; color: var(--hi); }
+.theme-ghost .panel { border: 0; background: none; } .theme-ghost .panel:before { display: none; }
+
+.theme-ghost header { left: 36px; right: 36px; top: 0; height: 108px; border-bottom: 2px solid var(--line-dim); }
+.theme-ghost .brand { margin-right: 44px; } .theme-ghost .brand b { font: 400 54px "ZenKaku"; letter-spacing: 4px; color: var(--hi); } .theme-ghost .brand span { font-size: 46px; font-weight: 300; margin-left: 14px; color: var(--hi); }
+.theme-ghost #hosts button { border: 0; background: none; padding: 0 20px; font: 500 34px "Saira"; letter-spacing: 0; color: var(--text-dim); } .theme-ghost #hosts button.on { background: none; color: var(--line); }
+.theme-ghost #hosts i { width: 20px; height: 22px; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.theme-ghost .clock span:first-child { font: 500 32px "Saira"; letter-spacing: 0; text-transform: none; color: var(--text-dim); } .theme-ghost .clock .seg { font-size: 60px; }
+
+/* El fondo va en cada página y se funde con el color base arriba y abajo */
+.theme-ghost #pager { top: 110px; height: 964px; } .theme-ghost .page { padding: 8px 0 0; background-size: cover; background-position: 50% 0; }
+.theme-ghost .page > * { margin-top: 8px; } .theme-ghost #buttons, .theme-ghost #system, .theme-ghost #spaces { margin-top: 0; }
+.theme-ghost [data-page=deck] { background-image: linear-gradient(#081012, rgba(8,16,18,.12) 12%, rgba(8,16,18,.2) 80%, #081012), url(img/patrulla.webp); }
+.theme-ghost [data-page=system] { background-image: radial-gradient(circle at 50% 49%, rgba(8,16,18,.5), #081012 62%), url(img/red.webp); }
+.theme-ghost [data-page=audio] { background-image: linear-gradient(#081012, rgba(8,16,18,.15) 20%, rgba(8,16,18,.55) 75%, #081012), url(img/agua.webp); }
+.theme-ghost [data-page=time] { background-image: linear-gradient(#081012, rgba(8,16,18,.35) 16%, rgba(8,16,18,.45) 42%, rgba(8,16,18,.93) 68%, #081012), url(img/amanecer.webp); }
+.theme-ghost [data-page=spaces] { background-image: linear-gradient(#081012, rgba(8,16,18,.3) 16%, rgba(8,16,18,.4) 80%, #081012), url(img/lluvia.webp); }
+
+.theme-ghost #tabs { left: 36px; right: 36px; bottom: 0; height: 118px; border-top: 2px solid var(--line-dim); }
+.theme-ghost #tabs button { position: relative; margin: 0; border: 0; font: 500 34px "Saira"; letter-spacing: 0; text-transform: none; color: var(--text-dim); } .theme-ghost #tabs .jp { font-size: 36px; }
+.theme-ghost #tabs button.on { background: none; color: var(--hi); } .theme-ghost #tabs button.on:before { content: ""; position: absolute; left: 0; right: 0; top: -5px; height: 8px; background: var(--line); }
+
+/* Botones: panal. El recorte también limita el toque, porque las filas se solapan */
+.theme-ghost #buttons { position: relative; margin: 0; }
+.theme-ghost .empty { padding: 30px 50px; border: 2px solid var(--line); background: rgba(8, 16, 18, .9); color: var(--hi); font-size: 42px; line-height: 1.3; }
+.theme-ghost #buttons button { position: absolute; left: calc(36px + var(--c) * 337px + var(--o) * 168px); top: calc(4px + var(--r) * 289px); width: 326px; height: 376px; min-height: 0; margin: 0; border: 0; background: none; color: var(--line); display: block; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.theme-ghost .hx { display: block; } .theme-ghost #buttons .hx { position: absolute; left: 0; top: 0; width: 326px; height: 376px; fill: rgba(8, 20, 22, .8); stroke: currentColor; stroke-width: 2.5; }
+.theme-ghost #buttons .ic { position: absolute; left: 105px; top: 86px; width: 116px; height: 116px; stroke-width: 1.1; }
+.theme-ghost #buttons span { position: absolute; left: 20px; right: 20px; top: 222px; margin: 0; text-align: center; font: 500 40px "Saira"; letter-spacing: 0; color: var(--hi); }
+.theme-ghost #buttons .na { opacity: .5; }
+.theme-ghost #buttons button:active, .theme-ghost #buttons .busy, .theme-ghost #buttons .ok, .theme-ghost #buttons .err { color: var(--bg); }
+.theme-ghost #buttons button:active span, .theme-ghost #buttons .busy span, .theme-ghost #buttons .ok span, .theme-ghost #buttons .err span { color: var(--bg); }
+.theme-ghost #buttons button:active .hx, .theme-ghost #buttons .busy .hx { fill: var(--hi); } .theme-ghost #buttons .ok .hx { fill: var(--line); } .theme-ghost #buttons .err .hx { fill: var(--deny); }
+
+/* Sistema */
+.theme-ghost #system { position: relative; } .theme-ghost #system svg { position: absolute; left: 0; top: 0; } .theme-ghost #system text { fill: var(--hi); font-weight: 600; stroke: var(--bg); stroke-width: 7; paint-order: stroke; }
+#core { position: absolute; left: 820px; width: 280px; top: 372px; text-align: center; font-size: 31px; line-height: 36px; color: var(--text-dim); } #core b { display: block; font: 200 118px/118px "Saira"; color: var(--hi); }
+.ro { position: absolute; width: 470px; height: 220px; border-top: 2px solid var(--line); padding-top: 10px; white-space: nowrap; }
+.ro em { display: flex; justify-content: space-between; font-style: normal; font-size: 32px; color: var(--text-dim); } .ro em .jp { color: var(--line); }
+.ro b { font: 200 108px/116px "Saira"; color: var(--hi); } .ro small { margin-left: 16px; font-size: 34px; color: var(--text-dim); } .ro p { font-size: 29px; color: var(--text-dim); }
+.ro.net b { font-size: 84px; } .ro.mid b { color: var(--warn); } .ro.hot b { color: var(--deny); } .ro.hot { border-color: var(--deny); }
+
+/* Audio */
+.theme-ghost #art { left: 180px; top: 112px; width: 300px; height: 300px; border-radius: 50%; overflow: hidden; border: 2.5px solid var(--cyan); background: rgba(8, 16, 18, .35); } .theme-ghost #art .jp { font-size: 150px; color: var(--hi); }
+.theme-ghost #ring { display: block; position: absolute; left: 60px; top: 0; width: 540px; height: 540px; fill: none; stroke: var(--cyan); stroke-width: 2; pointer-events: none; } .theme-ghost #ring circle:first-child { stroke-opacity: .35; } .theme-ghost #ring circle { stroke-opacity: .6; }
+.theme-ghost #ring #ring-on { stroke: var(--line); stroke-width: 12; stroke-opacity: 1; transform: rotate(-90deg); transform-origin: 270px 270px; }
+.theme-ghost #player { left: 660px; right: 260px; top: 20px; height: 500px; }
+.theme-ghost .kick { font: 500 32px "Saira"; letter-spacing: 0; text-transform: none; } .theme-ghost .kick:first-letter { text-transform: uppercase; }
+.theme-ghost #m-title { display: block; height: 146px; max-height: none; font: 300 112px/1.2 "Saira"; color: var(--hi); } .theme-ghost #m-artist { font: 500 40px/50px "Saira"; height: 52px; }
+.theme-ghost #m-progress { bottom: 186px; } .theme-ghost .line { display: none; } .theme-ghost .times { justify-content: flex-start; font-size: 40px; height: 46px; color: var(--hi); } .theme-ghost #m-len:not(:empty):before { content: "/"; margin: 0 10px; } .theme-ghost #m-len { color: var(--text-dim); }
+.theme-ghost .controls button { flex: none; width: 150px; height: 150px; margin-right: 40px; border: 2.5px solid var(--line); border-radius: 50%; color: var(--hi); background: rgba(8, 16, 18, .6); } .theme-ghost .controls svg { width: 70px; height: 70px; stroke-width: 1.3; }
+.theme-ghost .controls .main { flex: none; background: var(--line); color: var(--bg); } .theme-ghost .controls button:active { background: var(--hi); color: var(--bg); }
+.theme-ghost #vol { left: auto; right: 36px; top: 24px; width: 190px; height: 900px; display: block; padding: 0; }
+.theme-ghost #vol-bar { width: 190px; height: 650px; margin: 0; padding: 0; flex-direction: column-reverse; align-items: flex-end; }
+.theme-ghost #vol-bar i { flex: none; width: 110px; height: 8px; margin: 8.25px 0 0; } .theme-ghost #vol-bar i:nth-child(5n+1) { width: 170px; }
+.theme-ghost #mute { position: absolute; right: 0; top: 790px; width: 190px; height: 110px; } .theme-ghost #mute svg { width: 76px; height: 76px; margin: auto 0 auto auto; stroke-width: 1.3; }
+.theme-ghost #vol-val { position: absolute; right: 0; top: 670px; width: 190px; font: 200 100px/110px "Saira"; color: var(--hi); }
+.theme-ghost #spec { left: 36px; right: auto; top: 590px; width: 1640px; height: 280px; padding: 0; } .theme-ghost #spec canvas { width: 1640px; height: 280px; display: block; }
+.theme-ghost #spec-off { top: 120px; }
+
+/* Clima */
+.theme-ghost #bigclock { left: 36px; top: 0; width: 1160px; height: 500px; display: block; } .theme-ghost #big-time { font-size: 390px; font-weight: 200; line-height: 410px; margin-left: -8px; color: #fff; } .theme-ghost #big-date { margin: 0 0 0 10px; font: 500 50px/60px "Saira"; letter-spacing: 0; text-transform: none; color: #fff; }
+.theme-ghost #now { left: 1240px; right: 40px; padding: 20px 0; text-align: right; height: 500px; } .theme-ghost #now .row { justify-content: flex-end; color: #fff; } .theme-ghost #now .row svg { width: 130px; height: 130px; stroke-width: 1; margin-right: 40px; } .theme-ghost #now .row b { font: 200 210px/240px "Saira"; color: #fff; }
+.theme-ghost #now p, .theme-ghost #now p.d { font: 500 42px/56px "Saira"; color: #fff; }
+.theme-ghost #week { left: 0; right: 0; top: 530px; height: 400px; display: block; } .theme-ghost #week svg { width: 1920px; height: 400px; margin: 0; fill: none; }
+.theme-ghost #week path { stroke-width: 5; } .theme-ghost #week path.hi { stroke: var(--warn); } .theme-ghost #week path.lo { stroke: var(--line); } .theme-ghost #week .area { fill: rgba(63, 224, 192, .16); }
+.theme-ghost #week circle.hi, .theme-ghost #week text.hi { fill: var(--warn); } .theme-ghost #week circle.lo { fill: var(--line); } .theme-ghost #week text { font-size: 42px; } .theme-ghost #week text.lo { fill: var(--cyan); font-size: 38px; } .theme-ghost #week text.d { fill: var(--text); font-size: 34px; text-anchor: middle; } .theme-ghost #week text.d:first-letter { text-transform: uppercase; }
+
+/* Escritorios */
+.theme-ghost #spaces { padding: 24px 22px 0 36px; }
+.theme-ghost #spaces .ws { height: 920px; margin-right: 14px; }
+.theme-ghost #spaces .num { position: relative; width: 163px; height: 188px; margin-bottom: 14px; border: 0; background: var(--line); color: var(--hi); font: 300 96px "Saira"; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); z-index: 0; }
+.theme-ghost #spaces .num:before { content: ""; position: absolute; left: 3px; top: 3px; right: 3px; bottom: 3px; background: #0b1a1c; clip-path: inherit; z-index: -1; }
+.theme-ghost #spaces .ws.on .num { background: var(--vio); color: #14101f; font-weight: 500; } .theme-ghost #spaces .ws.on .num:before { background: var(--vio); }
+.theme-ghost #spaces .ws:after { content: ""; position: absolute; left: 163px; right: -14px; top: 94px; height: 2px; background: var(--line-dim); } .theme-ghost #spaces .ws:last-child:after { display: none; }
+.theme-ghost #spaces .list { position: relative; padding-left: 44px; }
+.theme-ghost #spaces .win { position: relative; height: 112px; min-height: 0; margin-top: 20px; padding: 12px 20px; border: 2px solid var(--line-dim); background: var(--panel); overflow: visible; }
+.theme-ghost #spaces .win:before { content: ""; position: absolute; left: -32px; top: -78px; width: 30px; height: 132px; border-left: 3px solid var(--line); border-bottom: 3px solid var(--line); }
+.theme-ghost #spaces .ws.on .win:before { border-color: var(--vio); }
+.theme-ghost #spaces .win b { font: 600 37px/44px "Saira"; color: var(--hi); } .theme-ghost #spaces .win span { font: 500 28px/34px "Saira"; color: var(--text-dim); }
+.theme-ghost #spaces .win.focus { border-color: var(--vio); background: rgba(52, 38, 84, .9); } .theme-ghost #spaces .win.focus b { color: var(--hi); } .theme-ghost #spaces .win.focus span { color: #d2bcff; }
+.theme-ghost #spaces .win:active { background: #1b3a3a; } .theme-ghost #spaces .num:active { background: var(--hi); }
+.theme-ghost #spaces.apps .num { font-size: 50px; } .theme-ghost #spaces.apps .ws:after, .theme-ghost #spaces.apps .win:before { display: none; }
+.theme-ghost #spaces.apps .list { padding: 0; } .theme-ghost #spaces.apps .win { width: calc(33.33% - 16px); margin: 16px 16px 0 0; }
+
+/* Capas */
+.theme-ghost #toast { color: var(--bg); font: 500 38px "Saira"; }
+.theme-ghost #offline { background: rgba(8, 16, 18, .95); } .theme-ghost #offline b { font: 300 90px "Saira"; letter-spacing: 6px; } .theme-ghost #offline p { font-size: 38px; }
+.theme-ghost #confirm .box { border: 2.5px solid var(--line); } .theme-ghost #confirm p { font: 300 62px "Saira"; } .theme-ghost #confirm button { font: 500 42px "Saira"; letter-spacing: 0; }
+.theme-ghost #cf-yes { color: var(--bg); }

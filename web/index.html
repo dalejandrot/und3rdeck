@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es" class="theme-nerv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="theme-color" content="#050302">
+<meta name="mobile-web-app-capable" content="yes">
+<title>MAGI Deck</title>
+<link rel="icon" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="bebop.css">
+<link rel="stylesheet" href="ghost.css">
+</head>
+<body>
+<div id="stage">
+  <header>
+    <button class="brand" id="brand" aria-label="Elegir tema" aria-haspopup="dialog"></button>
+    <nav id="hosts" aria-label="Equipos"></nav>
+    <button class="clock" id="clock" aria-label="Pantalla completa"><span id="clock-date"></span><span class="seg" id="clock-time">00:00</span></button>
+  </header>
+  <main id="pager"><div id="track">
+    <section class="page" data-page="deck"><div id="buttons"></div></section>
+    <section class="page" data-page="system"><div id="system"></div></section>
+    <section class="page" data-page="audio">
+      <div class="panel" id="art"><span class="jp">音</span><i id="cover"></i></div>
+      <svg id="ring" viewBox="0 0 540 540" aria-hidden="true"><circle cx="270" cy="270" r="262"/><circle cx="270" cy="270" r="205"/><circle id="ring-on" cx="270" cy="270" r="234" pathLength="100" stroke-dasharray="0 100"/></svg>
+      <div id="player">
+        <div class="kick" id="m-player"></div>
+        <h1 id="m-title"></h1>
+        <p id="m-artist"></p>
+        <div id="m-progress"><div class="line"><i></i></div><div class="times"><span id="m-pos"></span><span id="m-len"></span></div></div>
+        <div class="controls">
+          <button data-media="prev" aria-label="Anterior"></button>
+          <button data-media="toggle" aria-label="Reproducir o pausar" class="main"></button>
+          <button data-media="next" aria-label="Siguiente"></button>
+        </div>
+      </div>
+      <div class="panel" id="vol">
+        <button id="mute" aria-label="Silenciar"></button>
+        <div id="vol-bar" role="slider" aria-label="Volumen" aria-valuemin="0" aria-valuemax="100"></div>
+        <b id="vol-val">--</b>
+      </div>
+      <div class="panel" id="spec"><canvas width="1880" height="200"></canvas><span id="spec-off"></span></div>
+    </section>
+    <section class="page" data-page="time">
+      <div class="panel" id="bigclock"><div class="seg" id="big-time">00:00</div><div id="big-date"></div></div>
+      <div class="panel" id="now"></div>
+      <div id="week"></div>
+    </section>
+    <section class="page" data-page="spaces"><div id="spaces"></div></section>
+  </div></main>
+  <nav id="tabs" aria-label="Páginas"></nav>
+  <div id="toast" role="status"></div>
+  <div id="offline" hidden><div class="jp" id="off-art"></div><b>SIN SEÑAL</b><p id="off-msg"></p></div>
+  <div id="confirm" hidden><div class="box"><div class="jp">承認</div><p id="cf-msg"></p><div><button id="cf-no">Cancelar</button><button id="cf-yes">Confirmar</button></div></div></div>
+  <div id="themes" role="dialog" aria-label="Elegir tema" hidden><div id="theme-list"></div></div>
+  <div id="fx"></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deck: Bebop y Ghost</title>
+<meta name="claude:search" content="Interactive mock-up of a tablet control deck (stream deck style) in two looks: Cowboy Bebop, with flat mustard, red and blue title-card blocks, and Ghost in the Shell 1995, with a teal night city, hexagons and ring gauges. Switch theme and browse buttons, system monitor, music, weather and workspaces.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Barlow+Condensed:wght@500;600;700&family=Saira+Condensed:wght@200;300;500;600&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="b">
+<main>
+  <div class="top">
+    <h1>Tu deck en dos estéticas</h1>
+    <div class="sw" role="group" aria-label="Estética">
+      <button id="tb" data-t="b">Cowboy Bebop</button><button id="tg" data-t="g">Ghost in the Shell</button>
+    </div>
+    <button id="full">Pantalla completa</button>
+  </div>
+  <div id="tablet"><div id="view"><div id="stage"></div></div></div>
+  <p class="note">Maqueta con datos de ejemplo. Toca las pestañas, desliza o usa las flechas para cambiar de página.</p>
+  <details><summary>Créditos de las imágenes</summary>
+  <p>Sin fotogramas ni personajes de la serie o la película. Bebop: saxo de Jens Thekkeveettil (CC0); Júpiter, NASA/JPL-Caltech/SwRI/MSSS (dominio público); Fairey Swordfish de Alan Wilson (CC BY-SA 2.0); calle con lluvia de PattayaPatrol (CC BY-SA 4.0). Ghost in the Shell: Hong Kong de noche y al amanecer, de Benh LIEU SONG (CC BY-SA 4.0); red, agua y lluvia, originales del tema Kokaku. Fotos recortadas y recoloreadas.</p></details>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

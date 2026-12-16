@@ -1,0 +1,123 @@
+/* Cowboy Bebop: bloques planos y tipografía de carta de título. Rojo en una lectura = alerta. */
+@font-face { font-family: "Anton"; src: url(fonts/Anton-Regular.ttf) format("truetype"); }
+@font-face { font-family: "Bebas"; src: url(fonts/BebasNeue-Regular.ttf) format("truetype"); }
+.theme-bebop {
+  --bg: #12161e; --panel: #222a37; --line: #e8a93a; --line-dim: #4a5160; --line-faint: #2c3442;
+  --amber: #e8a93a; --text: #e3d5b8; --text-dim: #a89c84; --cyan: #4c8ccc; --ok: #93b35c; --ok-dim: #93b35c;
+  --warn: #e8a93a; --deny: #d9553f; --deny-dim: #d9553f; --seg: #f8efda;
+  --ink: #12161e; --cream: #e3d5b8; --sand: #d1c2a2; --mus: #e8a93a; --red: #d9553f; --blue: #4c8ccc; --dark: #222a37;
+}
+.theme-bebop body { font: 600 30px/1.1 "Barlow", sans-serif; }
+.theme-bebop #fx { display: none; }
+.theme-bebop .seg { font-family: "Anton"; text-shadow: none; }
+.theme-bebop .panel { border: 0; } .theme-bebop .panel:before { display: none; }
+
+.theme-bebop header { left: 0; right: 0; top: 0; height: 112px; border: 0; }
+.theme-bebop .brand { width: 386px; height: 112px; margin: 0; padding-left: 28px; background: var(--mus); color: var(--ink); }
+.theme-bebop .brand b { font: 400 78px/112px "Anton"; letter-spacing: 0; color: var(--ink); }
+.theme-bebop #hosts { padding-left: 14px; height: 112px; }
+.theme-bebop #hosts button { height: 112px; margin: 0; padding: 0 30px; border: 0; font: 400 44px "Bebas"; letter-spacing: 0; color: var(--text-dim); background: none; }
+.theme-bebop #hosts button.on { color: var(--cream); background: none; box-shadow: inset 0 -10px var(--red); }
+.theme-bebop #hosts i { border-radius: 50%; }
+.theme-bebop .clock { height: 112px; padding-right: 28px; }
+.theme-bebop .clock span:first-child { font: 400 40px "Bebas"; letter-spacing: 0; color: var(--text-dim); }
+.theme-bebop .clock .seg { font-size: 78px; }
+
+.theme-bebop #pager { top: 118px; height: 956px; } .theme-bebop .page { padding: 0; }
+.theme-bebop #tabs { left: 0; right: 0; bottom: 0; height: 120px; }
+.theme-bebop #tabs .jp { display: none; }
+.theme-bebop #tabs button { margin: 0 6px 0 0; padding: 8px 24px 0; border: 0; justify-content: flex-start; background: #1c222c; color: var(--text-dim); font: 400 52px/1 "Bebas"; letter-spacing: 0; }
+.theme-bebop #tabs button:last-child { margin: 0; }
+.theme-bebop #tabs button.on { background: var(--cream); color: var(--ink); box-shadow: inset 22px 0 var(--red); padding-left: 46px; }
+
+/* Botones */
+.theme-bebop #buttons { margin: 0; padding-left: 392px; background: url(img/sax.webp) 0 50% / 386px auto no-repeat; background-size: auto 100%; background-position: -110px 0; display: grid; grid-template-columns: repeat(5, 1fr); grid-auto-rows: minmax(0, 1fr); grid-gap: 6px; position: relative; }
+.theme-bebop #buttons:before { content: ""; position: absolute; left: 386px; top: 0; right: 0; bottom: 0; background: var(--bg); }
+.theme-bebop #buttons .empty { grid-column: 1 / -1; position: relative; }
+.theme-bebop #buttons button { position: relative; width: auto; min-height: 0; margin: 0; border: 0; clip-path: none; text-align: left; overflow: hidden; background: var(--mus); color: var(--ink); opacity: 1; }
+.theme-bebop #buttons button .ic { position: absolute; right: 20px; top: 20px; width: 146px; height: 146px; stroke-width: 1.9; }
+.theme-bebop #buttons button span { position: absolute; left: 20px; right: 8px; bottom: 14px; margin: 0; font: 400 48px/1.1 "Anton"; letter-spacing: 0; color: inherit; }
+.theme-bebop #buttons button:nth-child(15n+3), .theme-bebop #buttons button:nth-child(15n+10), .theme-bebop #buttons button:nth-child(15n+11) { background: var(--red); }
+.theme-bebop #buttons button:nth-child(15n+4), .theme-bebop #buttons button:nth-child(15n+6), .theme-bebop #buttons button:nth-child(15n+13) { background: var(--cream); }
+.theme-bebop #buttons button:nth-child(15n+5), .theme-bebop #buttons button:nth-child(15n+7) { background: var(--blue); }
+.theme-bebop #buttons button:nth-child(15n+2), .theme-bebop #buttons button:nth-child(15n+8), .theme-bebop #buttons button:nth-child(15n+14) { background: var(--dark); color: var(--cream); }
+.theme-bebop #buttons button.na { background: #1c222c; color: #7b8292; }
+.theme-bebop #buttons button:active, .theme-bebop #buttons button.busy { background: #f8efda; color: var(--red); }
+.theme-bebop #buttons button.ok { background: var(--ok); color: var(--ink); } .theme-bebop #buttons button.err { background: var(--ink); color: var(--red); }
+
+/* Sistema */
+.strip { position: absolute; left: 0; width: 1290px; height: 186px; overflow: hidden; background: var(--sand); color: var(--ink); }
+.strip i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--mus); } .strip:nth-child(even) i { background: var(--blue); }
+.strip.hot { background: var(--dark); color: #f8efda; } .strip.hot i { background: var(--red); }
+.strip b { position: absolute; left: 28px; top: 0; font: 400 124px/186px "Anton"; }
+.strip u { position: absolute; left: 480px; width: 480px; top: 48px; text-decoration: none; font-size: 38px; line-height: 45px; } .strip u span { display: block; }
+.strip s { position: absolute; right: 30px; top: 0; text-decoration: none; font: 400 124px/186px "Anton"; }
+#plane { position: absolute; left: 1296px; right: 0; top: 0; height: 330px; background: #e8a93a url(img/avion.webp) 60% 45% / cover; }
+#net { position: absolute; left: 1296px; right: 0; top: 336px; height: 186px; padding: 20px 28px; background: var(--red); color: var(--ink); font-size: 34px; display: flex; flex-wrap: wrap; justify-content: space-between; }
+#net b { width: 100%; font: 400 80px/1.2 "Anton"; }
+#side { position: absolute; left: 1324px; right: 28px; top: 548px; font-size: 36px; }
+#side p { display: flex; justify-content: space-between; line-height: 56px; } #side p b { color: var(--mus); font-weight: 600; padding-left: 16px; }
+.theme-bebop #cores { height: 150px; margin: 10px 0 20px; }
+
+/* Audio */
+.theme-bebop [data-page=audio] { background: linear-gradient(var(--red) 730px, var(--bg) 730px); }
+.theme-bebop [data-page=audio]:before { content: ""; position: absolute; left: 0; top: 0; width: 760px; height: 730px; }
+.theme-bebop #art { left: -120px; top: -70px; width: 870px; height: 870px; border-radius: 50%; background: repeating-radial-gradient(circle, #0c0f14 0, #0c0f14 5px, #1b212b 6px, #1b212b 8px); animation: vinyl 5.4s linear infinite; animation-play-state: paused; will-change: transform; }
+.theme-bebop .on.playing #art { animation-play-state: running; }
+@keyframes vinyl { to { transform: rotate(1turn); } }
+.theme-bebop #cover { left: 275px; top: 275px; right: 275px; bottom: 275px; border-radius: 50%; background-color: var(--mus); border: 10px solid var(--mus); }
+.theme-bebop #art:after { content: ""; position: absolute; left: 424px; top: 424px; width: 22px; height: 22px; border-radius: 50%; background: var(--red); }
+.theme-bebop #art .jp { display: none; }
+.theme-bebop #art:not(.has) #cover { background-image: linear-gradient(transparent 47%, var(--ink) 47%, var(--ink) 53%, transparent 53%); }
+.theme-bebop #player { left: 812px; right: 0; top: 0; height: 730px; color: var(--ink); }
+.theme-bebop .kick { padding-top: 18px; height: 56px; color: var(--ink); font: 600 32px "Barlow"; letter-spacing: 0; text-transform: none; }
+.theme-bebop .kick:first-letter { text-transform: uppercase; }
+.theme-bebop #m-title { display: block; height: 330px; max-height: none; margin-right: 30px; font: 400 290px/1.12 "Anton"; text-transform: uppercase; color: var(--ink); }
+.theme-bebop #m-artist { position: absolute; left: 0; right: 40px; top: 394px; height: 66px; font: 400 56px/66px "Bebas"; color: #f8efda; margin: 0; }
+.theme-bebop #m-progress { right: 40px; top: 480px; bottom: auto; }
+.theme-bebop .line { height: 16px; background: #a53c2a; } .theme-bebop .line i { background: var(--ink); }
+.theme-bebop .times { color: var(--ink); font-size: 34px; }
+.theme-bebop .controls button { height: 166px; margin: 0 6px 0 0; border: 0; background: var(--dark); color: var(--cream); } .theme-bebop .controls button:last-child { margin: 0; }
+.theme-bebop .controls .main { background: var(--mus); color: var(--ink); } .theme-bebop .controls button:active { background: #f8efda; color: var(--ink); }
+.theme-bebop .controls svg { width: 92px; height: 92px; fill: currentColor; }
+.theme-bebop .controls .main svg { stroke-width: 4; stroke-linejoin: round; }
+.theme-bebop #player.idle .controls, .theme-bebop #player.idle #m-progress { opacity: .55; }
+.theme-bebop #vol { left: 0; right: 780px; top: 736px; height: 220px; padding: 0; background: var(--sand); }
+.theme-bebop #mute { width: 190px; height: 220px; background: var(--dark); color: var(--cream); flex: none; } .theme-bebop #mute svg { width: 110px; height: 110px; }
+.theme-bebop #vol.muted #mute { color: #f0735c; }
+.theme-bebop #vol-bar { height: 220px; margin: 0; padding: 0; } .theme-bebop #vol-bar i { margin: 0 -1px 0 0; background: none; } .theme-bebop #vol-bar i.on { background: var(--blue); }
+.theme-bebop #vol-val { position: absolute; right: 28px; width: auto; font: 400 124px/220px "Anton"; color: var(--ink); pointer-events: none; }
+.theme-bebop #spec { left: auto; right: 20px; top: 756px; width: 740px; height: 200px; padding: 0; background: none; } .theme-bebop #spec canvas { width: 740px; height: 200px; display: block; }
+
+/* Clima */
+.theme-bebop #bigclock { left: 0; width: 1290px; height: 600px; background: url(img/jupiter.webp) 30% 50% / cover; display: block; padding: 24px 40px; }
+.theme-bebop #big-time { font-size: 420px; line-height: 470px; } .theme-bebop #big-date { font: 400 64px/70px "Bebas"; letter-spacing: 0; margin: 4px 0 0 8px; color: #f8efda; }
+.theme-bebop #now { left: 1296px; right: 0; height: 600px; padding: 14px 32px; background: var(--mus); color: var(--ink); }
+.theme-bebop #now .row { color: var(--ink); flex-direction: row-reverse; } .theme-bebop #now .row b { font: 400 280px/350px "Anton"; color: var(--ink); } .theme-bebop #now .row svg { width: 176px; height: 176px; }
+.theme-bebop #now p, .theme-bebop #now p.d { font: 600 44px/60px "Barlow"; color: var(--ink); }
+.theme-bebop #week { left: 0; right: 0; top: 606px; height: 350px; }
+.theme-bebop #week .panel { margin: 0 6px 0 0; padding: 16px 20px; text-align: left; font: 600 36px/40px "Barlow"; color: var(--cream); } .theme-bebop #week .panel:last-child { margin: 0; }
+.theme-bebop #week .dn { font: 400 54px/1 "Bebas"; } .theme-bebop #week svg { position: absolute; right: 12px; top: 8px; width: 88px; height: 88px; margin: 0; color: inherit; }
+.theme-bebop #week b { font: 400 118px/150px "Anton"; color: inherit; margin-top: 34px; } .theme-bebop #week .rain { color: inherit; } .theme-bebop #week .mn:before { content: "Mín. "; }
+.theme-bebop #week .wx-sun, .theme-bebop #week .wx-rain, .theme-bebop #week .wx-storm, .theme-bebop #week .wx-partly, .theme-bebop #week .wx-snow { color: var(--ink); }
+.theme-bebop #week .wx-sun { background: var(--mus); } .theme-bebop #week .wx-rain { background: var(--blue); } .theme-bebop #week .wx-storm { background: var(--red); } .theme-bebop #week .wx-partly, .theme-bebop #week .wx-snow { background: var(--cream); }
+
+/* Escritorios */
+.theme-bebop [data-page=spaces] { background: url(img/calle.webp) 50% 40% / cover; }
+.theme-bebop #spaces { padding: 34px 20px 34px 28px; align-items: flex-start; }
+.theme-bebop #spaces .ws { height: auto; max-height: 888px; margin-right: 8px; background: var(--cream); color: var(--ink); }
+.theme-bebop #spaces .ws.on { background: var(--mus); }
+.theme-bebop #spaces .num, .theme-bebop #spaces .ws.on .num { height: 200px; padding: 0 24px; border: 0; text-align: left; background: none; color: var(--ink); font: 400 170px/200px "Anton"; white-space: nowrap; overflow: hidden; }
+.theme-bebop #spaces .win { min-height: 122px; padding: 15px 24px; border: 0; border-top: 4px solid var(--ink); }
+.theme-bebop #spaces .win b { font: 400 46px/1.1 "Bebas"; color: var(--ink); } .theme-bebop #spaces .win span { font: 600 30px/36px "Barlow"; color: var(--ink); }
+.theme-bebop #spaces .win.focus { background: var(--ink); } .theme-bebop #spaces .win.focus b, .theme-bebop #spaces .win.focus span { color: var(--mus); }
+.theme-bebop #spaces button:active { background: #f8efda; }
+.theme-bebop .empty { padding: 30px 50px; background: var(--mus); color: var(--ink); font-size: 46px; line-height: 1.3; }
+
+/* Capas */
+.theme-bebop #toast { color: var(--ink); font-size: 40px; }
+.theme-bebop #offline { top: 112px; background: var(--ink); color: var(--cream); text-align: left; padding: 150px 80px; }
+.theme-bebop #off-art { font: 400 150px/1.1 "Anton"; text-transform: uppercase; color: var(--mus); } .theme-bebop #offline b { display: block; margin-top: 50px; font: 400 80px "Bebas"; letter-spacing: 0; color: var(--red); } .theme-bebop #offline p { font-size: 40px; max-width: 1300px; }
+.theme-bebop #confirm .box { border: 0; background: var(--mus); color: var(--ink); } .theme-bebop #confirm .jp { display: none; }
+.theme-bebop #confirm p { font: 400 76px/1.15 "Anton"; } .theme-bebop #confirm button { border: 0; background: var(--ink); color: var(--cream); font: 400 60px "Bebas"; letter-spacing: 0; } .theme-bebop #cf-yes { background: var(--red) !important; color: var(--ink) !important; }
+@media (prefers-reduced-motion: reduce) { .theme-bebop #art { animation: none; } }
