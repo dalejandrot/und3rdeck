@@ -25,7 +25,7 @@ Every computer runs the same agent, written in Python with no dependencies. The 
 
 You need Tailscale on the tablet and on every computer, and Python 3.9 or later on every computer.
 
-    git clone git@github.com:dalejandrot/und3rdeck.git
+    git clone https://github.com/dalejandrot/und3rdeck.git
     cd und3rdeck
     python3 agent/deck.py --check
     ./install.sh other-computer.tailnet.ts.net
@@ -80,3 +80,7 @@ Photos and licenses are listed in [web/img/CREDITS.md](web/img/CREDITS.md). The 
 ## Tests
 
     python3 -m unittest discover -s tests
+
+## License
+
+The code is under the [MIT License](LICENSE). Photos and fonts keep their own licenses, listed in [web/img/CREDITS.md](web/img/CREDITS.md).

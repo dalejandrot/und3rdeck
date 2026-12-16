@@ -8,7 +8,7 @@ In the examples, replace `pc`, `mac`, `server` and `tailnet` with your own names
 
 ## 1. Linux PC or Mac
 
-    git clone git@github.com:dalejandrot/und3rdeck.git
+    git clone https://github.com/dalejandrot/und3rdeck.git
     cd und3rdeck
     python3 agent/deck.py --check
 
@@ -24,7 +24,7 @@ Repeat on every computer. They must list each other: that is how they appear in 
 
 Use it to keep the panel available when your PCs are off. It shows the server's metrics and has no buttons of its own.
 
-    git clone git@github.com:dalejandrot/und3rdeck.git ~/und3rdeck
+    git clone https://github.com/dalejandrot/und3rdeck.git ~/und3rdeck
     cd ~/und3rdeck
     cp deploy/server/compose.yml compose.yml
     mkdir -p user

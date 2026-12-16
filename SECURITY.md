@@ -45,4 +45,4 @@ Any failed check blocks the push. A report older than seven days also blocks it.
 
 ## Report a problem
 
-Please do not open a public issue for a vulnerability. Use **Security → Report a vulnerability** in the GitHub repository if it is available, or contact the maintainer privately.
+Please do not open a public issue for a vulnerability. Use [Report a vulnerability](https://github.com/dalejandrot/und3rdeck/security/advisories/new), which is private.
