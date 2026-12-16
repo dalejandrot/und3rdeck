@@ -236,7 +236,7 @@
   SYSTEM.marea = s => {
     const M = metrics(s), c = s.cpu.cores;
     const crt = (x, y, w, h, html, cls) => '<div class="crt ' + (cls || "") + '" style="left:' + x + "px;top:" + y + "px;width:" + w + "px;height:" + h + 'px">' + html + "</div>";
-    const small = (i, x, y) => crt(x, y, 430, 216, (M[i].p == null ? "" : trend(M[i].t, M[i].p, 430, 70)) + "<em>" + M[i].t + "</em><b>" + M[i].value + '</b><p class="ell">' + esc(M[i].small || M[i].sub) + "</p>", M[i].lv);
+    const small = (i, x, y) => crt(x, y, 430, 216, (M[i].p == null ? "" : trend(M[i].t, M[i].p, 430, 40)) + "<em>" + M[i].t + "</em><b>" + M[i].value + '</b><p class="ell">' + esc(M[i].small || M[i].sub) + "</p>", M[i].lv);
     return crt(62, 44, 760, 470, trend("CPU", M[0].p, 760, 170) + "<em>CPU</em><b>" + M[0].value + '</b><p class="ell">' + esc([M[0].small, s.coolant ? "líquido " + deg(s.coolant) : "", s.cpu.model].filter(Boolean).join(" · ")) + "</p>", "main " + M[0].lv) +
       small(1, 900, 44) + small(2, 1420, 44) + small(3, 900, 330) + small(4, 1420, 330) +
       crt(62, 596, 760, 226, "<em>" + (c.length ? "Núcleos · " + c.length : esc(s.os)) + "<span>Encendido " + uptime(s) + '</span></em><div id="cores">' + c.map(v => "<i" + (v >= 90 ? ' class="hot"' : "") + ' style="height:' + Math.max(3, v) + '%"></i>').join("") + "</div>") +

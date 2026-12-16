@@ -1,28 +1,30 @@
 # Und3rDeck
 
-Panel táctil con cuatro temas (Magi, Kokaku, Bebop y Marea) para controlar y vigilar equipos **Linux (Omarchy/Hyprland) y macOS** desde una
-Galaxy Tab A 8.0 con S Pen (SM-P205). Páginas: botones, sistema, audio, reloj y clima, escritorios.
+Panel táctil para controlar y vigilar equipos **Linux (Omarchy/Hyprland) y macOS** desde una tablet, a través de Tailscale.
 
-Cada equipo corre el mismo agente (Python 3.9+, sin dependencias). La tablet abre uno y cambia entre equipos desde la barra superior.
+![Página de botones con el tema Marea](docs/img/marea.webp)
 
-## Usar
+- **Botones:** abre apps y ejecuta acciones en el equipo.
+- **Sistema:** CPU, GPU, memoria, disco, red y procesos.
+- **Audio:** música, volumen y visualizador.
+- **Clima:** reloj y pronóstico de siete días.
+- **Escritorios:** escritorios y ventanas de Hyprland, o apps abiertas en macOS.
 
-    python3 agent/deck.py --check      # qué detecta en este equipo
-    python3 agent/deck.py              # probar sin instalar (Ctrl+C para parar)
-    ./install.sh [otro-equipo.tailnet.ts.net ...]   # servicio que arranca con la sesión
-    ./install.sh --uninstall
+Cada equipo corre el mismo agente, en Python y sin dependencias. La tablet abre uno y cambia entre equipos desde la barra superior.
 
-Cada equipo debe nombrar a los demás: así aparecen en la barra y aceptan sus peticiones.
+## Instalar
 
-En la tablet, con Tailscale activo: `http://<equipo>:7373`. Usar el nombre, no la IP, para poder cambiar de equipo.
-Tocar el reloj = pantalla completa. Tocar el título = elegir tema. Magi tiene dos paletas, NERV y EVA-01. Cada tablet recuerda el suyo, por equipo que abre.
+Necesitas Tailscale en la tablet y en los equipos, y Python 3.9 o superior en cada equipo.
 
-## Configurar
+    git clone git@github.com:dalejandrot/und3rdeck.git
+    cd und3rdeck
+    python3 agent/deck.py --check
+    ./install.sh otro-equipo.tailnet.ts.net
 
-`~/.config/und3rdeck/deck.json` reemplaza, clave por clave, a `config/linux.json` o `config/macos.json`.
-Para cambiar los botones, copia la lista `buttons` completa. `cmd` es una lista de argumentos, sin shell. `confirm: true` pide confirmación.
-Iconos: los nombres del objeto `I` en `web/app.js`. Después: `systemctl --user restart und3rdeck`
-(en macOS, `launchctl kickstart -k gui/$(id -u)/local.und3rdeck`).
+Después abre `http://<equipo>:7373` en la tablet.
+
+- [Requisitos](docs/requisitos.md): qué necesita cada sistema y qué se pierde si falta algo.
+- [Instalación y despliegue](docs/instalacion.md): PC, Mac, servidor con Docker, tablet, configuración, actualización y problemas frecuentes.
 
 ## Temas
 
@@ -32,6 +34,22 @@ Iconos: los nombres del objeto `I` en `web/app.js`. Después: `systemctl --user 
 | Kokaku | Ghost in the Shell (1995) |
 | Bebop | Cowboy Bebop |
 | Marea | Original: un cuarto inundado lleno de monitores |
+
+| Magi | Kokaku |
+|---|---|
+| ![Magi, botones](docs/img/magi.webp) | ![Kokaku, botones](docs/img/kokaku.webp) |
+| ![Magi, escritorios](docs/img/magi-escritorios.webp) | ![Kokaku, sistema](docs/img/kokaku-sistema.webp) |
+| ![Magi con la paleta EVA-01](docs/img/magi-eva01.webp) | ![Kokaku, clima](docs/img/kokaku-clima.webp) |
+
+| Bebop | Marea |
+|---|---|
+| ![Bebop, botones](docs/img/bebop.webp) | ![Marea, sistema](docs/img/marea-sistema.webp) |
+| ![Bebop, audio](docs/img/bebop-audio.webp) | ![Marea, audio](docs/img/marea-audio.webp) |
+| ![Selector de temas](docs/img/selector.webp) | ![Marea, escritorios](docs/img/marea-escritorios.webp) |
+
+Las capturas usan datos de ejemplo. Toca el título para cambiar de tema; cada tablet recuerda el suyo. Magi tiene dos paletas, NERV y EVA-01.
+
+### Modificar los temas
 
 `web/style.css` es la base (Magi); `web/bebop.css`, `web/ghost.css` (Kokaku) y `web/marea.css` cambian la distribución sobre el mismo marcado. En `web/app.js`:
 `THEMES` (marca, visualizador, tamaños del título) y `SYSTEM` (la página Sistema de cada tema). Probar uno sin guardarlo: `?theme=bebop`.
@@ -55,9 +73,3 @@ Fotos y licencias: `web/img/CREDITS.md`. No hay fotogramas ni personajes de las 
 | Escritorios | Escritorios y ventanas | Apps abiertas |
 
 macOS pide permiso de Automatización solo para controlar Music o Spotify y para el botón de modo oscuro. Pruebas: `python3 -m unittest discover -s tests`
-
-## En un servidor (und3rc0rp-2)
-
-`deploy/server/compose.yml` corre el agente en Docker, como base siempre encendida: sirve el panel y muestra las métricas del servidor.
-Los botones siguen viviendo en el agente de cada PC. Va en `~/und3rdeck` del servidor, con `user/deck.json`:
-`owner` (tu cuenta de Tailscale; obligatorio si el servidor está etiquetado), `peers` y `buttons: []`.
