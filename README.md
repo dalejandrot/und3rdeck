@@ -2,7 +2,7 @@
 
 Panel táctil para controlar y vigilar equipos **Linux (Omarchy/Hyprland) y macOS** desde una tablet, a través de Tailscale.
 
-![Página de botones con el tema Marea](docs/img/marea.webp)
+![Página de botones con el tema Kokaku, inspirado en Ghost in the Shell](docs/img/kokaku.webp)
 
 - **Botones:** abre apps y ejecuta acciones en el equipo.
 - **Sistema:** CPU, GPU, memoria, disco, red y procesos.
@@ -37,13 +37,14 @@ Después abre `http://<equipo>:7373` en la tablet.
 
 | Magi | Kokaku |
 |---|---|
-| ![Magi, botones](docs/img/magi.webp) | ![Kokaku, botones](docs/img/kokaku.webp) |
+| ![Magi, botones](docs/img/magi.webp) | ![Kokaku, audio](docs/img/kokaku-audio.webp) |
 | ![Magi, escritorios](docs/img/magi-escritorios.webp) | ![Kokaku, sistema](docs/img/kokaku-sistema.webp) |
 | ![Magi con la paleta EVA-01](docs/img/magi-eva01.webp) | ![Kokaku, clima](docs/img/kokaku-clima.webp) |
 
 | Bebop | Marea |
 |---|---|
-| ![Bebop, botones](docs/img/bebop.webp) | ![Marea, sistema](docs/img/marea-sistema.webp) |
+| ![Bebop, botones](docs/img/bebop.webp) | ![Marea, botones](docs/img/marea.webp) |
+| ![Bebop, sistema](docs/img/bebop-sistema.webp) | ![Marea, sistema](docs/img/marea-sistema.webp) |
 | ![Bebop, audio](docs/img/bebop-audio.webp) | ![Marea, audio](docs/img/marea-audio.webp) |
 | ![Selector de temas](docs/img/selector.webp) | ![Marea, escritorios](docs/img/marea-escritorios.webp) |
 
