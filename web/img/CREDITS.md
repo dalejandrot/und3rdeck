@@ -13,7 +13,7 @@ The screenshots in `docs/img` include some of these photos and follow their lice
 | amanecer.webp | "Victoria Harbour, Hong Kong at sunrise", Benh LIEU SONG | CC BY-SA 4.0 |
 | agua, lluvia, red | Original, from the Kokaku theme | Own work |
 | marea-*.webp | Original, generated with `tools/marea` | Own work |
-| tema-*.webp | Panel screenshots; they include sax and patrulla | Same as those photos |
+| tema-*.webp | Panel screenshots; they include amanecer | Same as that photo |
 
 ## Design mockups
 

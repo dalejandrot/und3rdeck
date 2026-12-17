@@ -1,7 +1,7 @@
 {
   "date": "2026-12-17",
   "passed": true,
-  "fingerprint": "e3b7f52dd9d430691dfc4d137dc5a988c0bad052d8de1771d500adf4d2f58530",
+  "fingerprint": "af05e4dbc5517dfb674215f66f33bceec695afb795cda49f6852f054a6a209eb",
   "checks": [
     {
       "check": "Unit tests",
@@ -11,7 +11,7 @@
     {
       "check": "Python coverage",
       "passed": true,
-      "result": "90% (minimum 80%)"
+      "result": "89% (minimum 80%)"
     },
     {
       "check": "Bandit",
