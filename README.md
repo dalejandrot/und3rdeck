@@ -11,17 +11,27 @@
 
 A touch panel to control and monitor **Linux (Omarchy/Hyprland) and macOS** computers from a tablet, over Tailscale.
 
-![Buttons page with the Kokaku theme, inspired by Ghost in the Shell](docs/img/kokaku.webp)
+![Overview page with the Kokaku theme, inspired by Ghost in the Shell](docs/img/kokaku-resumen.webp)
 
+- **Overview:** the first page. A single health verdict for all your computers with the reason in plain words, AI agents and what is playing.
+- **AI agents:** Claude Code, OpenCode and any other agent that [herdr](https://herdr.dev) detects, on all your computers. Shows which ones wait for you, and the context, tokens, CPU and memory each one uses. Tap an agent to open it in herdr.
 - **Buttons:** open apps and run actions on the computer.
 - **System:** CPU, GPU, memory, disk, network and processes.
 - **Audio:** music, volume and visualizer.
 - **Weather:** clock and seven-day forecast.
-- **Overview:** the first page. A single health verdict for all your computers with the reason in plain words, AI agents and what is playing.
-- **AI agents:** Claude Code, OpenCode and any other agent that [herdr](https://herdr.dev) detects, on all your computers. Shows which ones wait for you, and the context, tokens, CPU and memory each one uses. Tap an agent to open it in herdr.
 - **Workspaces:** Hyprland workspaces and windows, or open apps on macOS.
 
 Every computer runs the same agent, written in Python with no dependencies. The tablet opens one of them and switches between computers from the top bar. The panel itself is in Spanish for now.
+
+## Screenshots
+
+The Kokaku theme, with sample data.
+
+| | |
+|---|---|
+| ![AI agents page](docs/img/kokaku-agentes.webp) | ![Buttons page](docs/img/kokaku-botones.webp) |
+| ![System page](docs/img/kokaku-sistema.webp) | ![Audio page](docs/img/kokaku-audio.webp) |
+| ![Weather page](docs/img/kokaku-clima.webp) | ![Workspaces page](docs/img/kokaku-escritorios.webp) |
 
 ## Install
 
@@ -47,21 +57,9 @@ Then open `http://<computer>:7373` on the tablet.
 | Bebop | Cowboy Bebop |
 | Marea | Original: a flooded room full of monitors |
 
-| Magi | Kokaku |
-|---|---|
-| ![Magi, buttons](docs/img/magi.webp) | ![Kokaku, audio](docs/img/kokaku-audio.webp) |
-| ![Kokaku, overview](docs/img/kokaku-resumen.webp) | ![Kokaku, AI agents](docs/img/kokaku-agentes.webp) |
-| ![Magi, workspaces](docs/img/magi-escritorios.webp) | ![Kokaku, system](docs/img/kokaku-sistema.webp) |
-| ![Magi with the EVA-01 palette](docs/img/magi-eva01.webp) | ![Kokaku, weather](docs/img/kokaku-clima.webp) |
+![Theme picker with the four themes](docs/img/selector.webp)
 
-| Bebop | Marea |
-|---|---|
-| ![Bebop, buttons](docs/img/bebop.webp) | ![Marea, buttons](docs/img/marea.webp) |
-| ![Bebop, system](docs/img/bebop-sistema.webp) | ![Marea, system](docs/img/marea-sistema.webp) |
-| ![Bebop, audio](docs/img/bebop-audio.webp) | ![Marea, audio](docs/img/marea-audio.webp) |
-| ![Theme picker](docs/img/selector.webp) | ![Marea, workspaces](docs/img/marea-escritorios.webp) |
-
-Screenshots use sample data. Tap the title to change the theme; each tablet remembers its own. Magi has two palettes, NERV and EVA-01.
+Tap the title to change the theme; each tablet remembers its own. Magi has two palettes, NERV and EVA-01.
 
 ### Editing themes
 
