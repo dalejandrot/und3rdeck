@@ -46,3 +46,10 @@ Any failed check blocks the push. A report older than seven days also blocks it.
 ## Report a problem
 
 Please do not open a public issue for a vulnerability. Use [Report a vulnerability](https://github.com/dalejandrot/und3rdeck/security/advisories/new), which is private.
+
+## AI agents page
+
+- The agent reads local Claude Code and OpenCode session files to add up tokens. Only titles, folder names, states, models and amounts leave the computer, never the text of a conversation.
+- From the environment of a process it takes only the herdr pane ID.
+- Tapping an agent only shows it in herdr. The panel cannot send it text or approve anything, and accepts only agents from its current list.
+- Session titles are visible to anyone looking at the tablet.

@@ -26,7 +26,7 @@
 .theme-bebop #pager { top: 118px; height: 956px; } .theme-bebop .page { padding: 0; }
 .theme-bebop #tabs { left: 0; right: 0; bottom: 0; height: 120px; }
 .theme-bebop #tabs .jp { display: none; }
-.theme-bebop #tabs button { margin: 0 6px 0 0; padding: 8px 24px 0; border: 0; justify-content: flex-start; background: #1c222c; color: var(--text-dim); font: 400 52px/1 "Bebas", sans-serif; letter-spacing: 0; }
+.theme-bebop #tabs button { margin: 0 6px 0 0; padding: 8px 24px 0; border: 0; justify-content: flex-start; background: #1c222c; color: var(--text-dim); font: 400 46px/1 "Bebas", sans-serif; letter-spacing: 0; }
 .theme-bebop #tabs button:last-child { margin: 0; }
 .theme-bebop #tabs button.on { background: var(--cream); color: var(--ink); box-shadow: inset 22px 0 var(--red); padding-left: 46px; }
 
@@ -58,6 +58,25 @@
 #side { position: absolute; left: 1324px; right: 28px; top: 548px; font-size: 36px; }
 #side p { display: flex; justify-content: space-between; line-height: 56px; } #side p b { color: var(--mus); font-weight: 600; padding-left: 16px; }
 .theme-bebop #cores { height: 150px; margin: 10px 0 20px; }
+
+/* Resumen y Agentes: fichas planas; el color de la ficha es el estado */
+.theme-bebop .st-working { --st: var(--blue); } .theme-bebop .st-blocked { --st: var(--red); } .theme-bebop .st-done { --st: var(--mus); } .theme-bebop .st-idle { --st: var(--sand); }
+.theme-bebop #home .t { height: 84px; font: 400 60px "Bebas", sans-serif; letter-spacing: 0; color: inherit; } .theme-bebop #home .jp { display: none; } .theme-bebop #home .t > em { color: inherit; font-size: 46px; }
+.theme-bebop .cnt { font-size: 36px; } .theme-bebop .cnt i { width: 24px; height: 24px; }
+.theme-bebop .hs { width: 760px; height: 956px; padding: 0; background: none; --ok: #93b35c; } .theme-bebop .hs .v { border: 0; padding: 0 34px 26px; align-items: flex-start; justify-content: flex-end; text-align: left !important; background: var(--h); color: var(--ink); }
+.theme-bebop .hs .v b { font: 400 192px/204px "Anton", sans-serif; letter-spacing: -2px; } .theme-bebop .hs .v small { font-size: 46px; line-height: 56px; color: var(--ink); margin-top: 22px; }
+.theme-bebop .hs .hl { margin: 0; } .theme-bebop .hs .hl button { height: 124px; margin-top: 6px; padding: 0 34px; background: var(--dark); } .theme-bebop .hs .hl i { width: 40px; height: 40px; }
+.theme-bebop .hs .hl b { font: 400 50px/54px "Bebas", sans-serif; color: var(--cream); } .theme-bebop .hs .hl small { font-size: 34px; line-height: 40px; }
+.theme-bebop .ha { left: 766px; height: 704px; padding: 0 0 0 0; background: none; } .theme-bebop .ha .t { padding: 0 28px; background: var(--dark); color: var(--cream); }
+.theme-bebop .ag { padding-left: 28px; color: var(--ink); } .theme-bebop .ag > i { width: auto; right: 0; background: var(--st); animation: none !important; } .theme-bebop .ag > span { position: relative; }
+.theme-bebop .ag .nm b { font: 400 52px/54px "Bebas", sans-serif; color: var(--ink); } .theme-bebop .ag .nm small { font-size: 31px; color: var(--ink); } .theme-bebop .ag em { color: var(--ink); }
+.theme-bebop .ha .ag { height: 136px; margin: 6px 0 0; } .theme-bebop .ha .more { height: 46px; margin-top: 4px; font: 400 40px/46px "Bebas", sans-serif; }
+.theme-bebop .n b { font: 400 50px/60px "Anton", sans-serif; } .theme-bebop .ag .n b, .theme-bebop .ag .n small { color: var(--ink); } .theme-bebop .n small { font-size: 28px; }
+.theme-bebop .hm { left: 766px; top: 710px; height: 246px; padding: 0; background: var(--dark); } .theme-bebop .hm .cv { width: 246px; height: 246px; background-color: var(--red); color: var(--ink); }
+.theme-bebop .hm .nm b { font: 400 60px/84px "Anton", sans-serif; } .theme-bebop .hm .nm small { font-size: 34px; } .theme-bebop .hm .nm small:first-child { color: var(--mus); }
+.theme-bebop .hm [data-cmd] { height: 246px; width: 112px; margin-left: 6px; border: 0; background: var(--cream); color: var(--ink); } .theme-bebop .hm [data-cmd=toggle] { width: 150px; background: var(--mus); } .theme-bebop .hm svg { fill: currentColor; }
+.theme-bebop .sum { height: 130px; padding: 0 28px; } .theme-bebop .sum .cnt { font: 400 50px "Bebas", sans-serif; } .theme-bebop .sum .cnt span { color: var(--cream); }
+.theme-bebop #agents .list { top: 136px; bottom: 56px; } .theme-bebop #agents .ag { height: 146px; margin: 0 0 6px; border: 0; background: none; } .theme-bebop #agents .foot { left: 28px; bottom: 10px; font-size: 28px; }
 
 /* Audio */
 .theme-bebop [data-page=audio] { background: linear-gradient(var(--red) 730px, var(--bg) 730px); }

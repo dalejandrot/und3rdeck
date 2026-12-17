@@ -17,6 +17,8 @@ A touch panel to control and monitor **Linux (Omarchy/Hyprland) and macOS** comp
 - **System:** CPU, GPU, memory, disk, network and processes.
 - **Audio:** music, volume and visualizer.
 - **Weather:** clock and seven-day forecast.
+- **Overview:** the first page. A single health verdict for all your computers with the reason in plain words, AI agents and what is playing.
+- **AI agents:** Claude Code, OpenCode and any other agent that [herdr](https://herdr.dev) detects, on all your computers. Shows which ones wait for you, and the context, tokens, CPU and memory each one uses. Tap an agent to open it in herdr.
 - **Workspaces:** Hyprland workspaces and windows, or open apps on macOS.
 
 Every computer runs the same agent, written in Python with no dependencies. The tablet opens one of them and switches between computers from the top bar. The panel itself is in Spanish for now.
@@ -48,6 +50,7 @@ Then open `http://<computer>:7373` on the tablet.
 | Magi | Kokaku |
 |---|---|
 | ![Magi, buttons](docs/img/magi.webp) | ![Kokaku, audio](docs/img/kokaku-audio.webp) |
+| ![Kokaku, overview](docs/img/kokaku-resumen.webp) | ![Kokaku, AI agents](docs/img/kokaku-agentes.webp) |
 | ![Magi, workspaces](docs/img/magi-escritorios.webp) | ![Kokaku, system](docs/img/kokaku-sistema.webp) |
 | ![Magi with the EVA-01 palette](docs/img/magi-eva01.webp) | ![Kokaku, weather](docs/img/kokaku-clima.webp) |
 

@@ -3,7 +3,7 @@
   "use strict";
   const $ = id => document.getElementById(id);
   const q = new URLSearchParams(location.search);
-  const PAGES = [["deck", "操作", "Botones"], ["system", "監視", "Sistema"], ["audio", "音響", "Audio"],
+  const PAGES = [["home", "総合", "Resumen"], ["agents", "知能", "Agentes"], ["deck", "操作", "Botones"], ["system", "監視", "Sistema"], ["audio", "音響", "Audio"],
     ["time", "時刻", "Clima"], ["spaces", "作業", "Escritorios"]];
   // Cada tema: marca, lienzo del visualizador y tamaños posibles del título (el CSS está en style, bebop y ghost)
   const THEMES = {
@@ -13,8 +13,8 @@
     marea: { name: "Marea", brand: "<b>marea</b>", color: "#060811", off: "Marea baja", spec: [1180, 120], title: [104, 80, 58, 44] }
   };
   THEMES.eva01 = Object.assign({}, THEMES.nerv, { color: "#0d0d0d" });
-  const PARTS = { deck: "", system: "system", audio: "audio", time: "weather", spaces: "spaces" };
-  const EVERY = { deck: 4000, system: 2000, audio: 1000, time: 60000, spaces: 1200 };
+  const PARTS = { home: "system,audio,agents", agents: "agents", deck: "", system: "system", audio: "audio", time: "weather", spaces: "spaces" };
+  const EVERY = { home: 2000, agents: 2500, deck: 4000, system: 2000, audio: 1000, time: 60000, spaces: 1200 };
   const DAYS = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"];
   const MONTHS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
   const I = {
@@ -50,12 +50,12 @@
     return fetch((host || base) + path, o).then(r => r.json().then(d => { if (!r.ok) throw new Error(d.error || r.status); return d; }))
       .then(d => { clearTimeout(t); return d; }, e => { clearTimeout(t); throw e; });
   }
-  function act(path, body) {
-    return req(path, body).then(r => { if (!r.ok) toast(r.error || "Falló"); poll(); return r.ok; },
+  function act(path, body, host) {
+    return req(path, body, host).then(r => { if (!r.ok) toast(r.error || "Falló"); poll(); return r.ok; },
       () => { toast("Sin respuesta del equipo"); return false; });
   }
   let toastT = 0;
-  function toast(m) { $("toast").textContent = m; $("toast").classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => $("toast").classList.remove("show"), 2600); }
+  function toast(m, good) { $("toast").textContent = m; $("toast").classList.toggle("good", !!good); $("toast").classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => $("toast").classList.remove("show"), 2600); }
 
   function poll() {
     clearTimeout(timer);
@@ -78,7 +78,21 @@
   }
 
   /* ---------- equipos ---------- */
-  const hostName = () => { const p = peers.find(x => x.url === base); return p ? p.name : "el equipo"; };
+  const nameOf = url => { const p = peers.find(x => x.url === url); return p ? p.name : "el equipo"; };
+  const hostName = () => nameOf(base);
+  // Resumen y Agentes juntan todos los equipos; un equipo apagado no frena a los demás
+  const others = {}, asking = {}, down = {};
+  const SHARED = { home: "system,audio,agents", agents: "agents" };
+  function pollPeers() {
+    const name = PAGES[page][0], parts = SHARED[name];
+    if (!parts || !cfg || document.hidden) return;
+    peers.forEach(p => {
+      if (p.url === base || asking[p.url]) return;
+      asking[p.url] = true;
+      req("/api/state?parts=" + parts, null, p.url).then(d => { others[p.url] = Object.assign(others[p.url] || {}, d); down[p.url] = false; }, () => { delete others[p.url]; down[p.url] = true; })
+        .then(() => { asking[p.url] = false; if (PAGES[page][0] === name && last[name]) render(name, last[name]); });
+    });
+  }
   function mark(url, up) { document.querySelectorAll("#hosts button").forEach(b => { if (b.dataset.url === url) b.firstChild.className = up ? "up" : "down"; }); }
   function connect() {
     return req("/api/config").then(c => {
@@ -99,13 +113,13 @@
   }
   function paintHosts() { document.querySelectorAll("#hosts button").forEach(b => b.classList.toggle("on", b.dataset.url === base)); }
   function pingPeers() { if (!document.hidden) peers.forEach(p => { if (p.url !== base) req("/api/state?parts=", null, p.url).then(() => mark(p.url, true), () => mark(p.url, false)); }); }
-  $("hosts").addEventListener("click", e => {
-    const b = e.target.closest("button");
-    if (!b || b.dataset.url === base) return;
-    base = b.dataset.url; store("und3rdeck.host", base); cfg = null; fails = 0; media = null; last = {}; stopSpectrum();
-    ["buttons", "system", "spaces"].forEach(i => { $(i).innerHTML = ""; });
-    $("offline").hidden = true; paintHosts(); renderMedia(null); poll();
-  });
+  $("hosts").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setHost(b.dataset.url); });
+  function setHost(url) {
+    if (url === base) return;
+    base = url; store("und3rdeck.host", base); cfg = null; fails = 0; media = null; last = {}; delete others[base]; stopSpectrum();
+    ["home", "agents", "buttons", "system", "spaces"].forEach(i => { $(i).innerHTML = ""; });
+    $("offline").hidden = true; paintHosts(); renderMedia(null); poll(); pollPeers();
+  }
 
   /* ---------- páginas ---------- */
   const track = $("track"), sections = Array.from(document.querySelectorAll(".page"));
@@ -119,7 +133,7 @@
     sections.forEach((s, k) => { s.classList.toggle("on", k === page); s.classList.toggle("leaving", k === old && k !== page); });
     setTimeout(() => sections.forEach(s => s.classList.remove("leaving")), 320);
     tabs.forEach((b, k) => b.classList.toggle("on", k === page));
-    store("und3rdeck.page", page); startSpectrum(); poll();
+    store("und3rdeck.tab", PAGES[page][0]); startSpectrum(); poll(); pollPeers();
   }
   let scale = 1, drag = null, swiped = false;
   function fit() {
@@ -169,7 +183,9 @@
   /* ---------- render ---------- */
   function render(name, d) {
     last[name] = d;
-    if (name === "system") renderSystem(d.system);
+    if (name === "home") renderHome(d);
+    else if (name === "agents") renderAgents();
+    else if (name === "system") renderSystem(d.system);
     else if (name === "audio") { renderMedia(d.media); if (!volDrag && Date.now() > volHold) renderVolume(d.volume); }
     else if (name === "time") renderWeather(d.weather);
     else if (name === "spaces") renderSpaces(d.spaces);
@@ -245,6 +261,98 @@
   };
   const skin = () => theme === "eva01" ? "nerv" : theme;
   function renderSystem(s) { if (s) $("system").innerHTML = SYSTEM[skin()](s); }
+
+  /* ---------- resumen y agentes ---------- */
+  const KIND = { claude: "Claude", opencode: "OpenCode", codex: "Codex", gemini: "Gemini" };
+  const STATES = { blocked: "Te espera", done: "Terminó", working: "Trabajando", idle: "Libre" };
+  const big = n => n == null ? "--" : n < 1000 ? String(n) : n < 1e6 ? (n / 1e3).toFixed(n < 1e4 ? 1 : 0) + " k" : (n / 1e6).toFixed(n < 1e8 ? 1 : 0) + " M";
+  const ago = s => s < 60 ? "hace un momento" : s < 3600 ? "hace " + Math.floor(s / 60) + " min" : s < 86400 ? "hace " + Math.floor(s / 3600) + " h" : "hace " + Math.floor(s / 86400) + " d";
+  const gb = m => m < 1000 ? m + " MB" : (m / 1024).toFixed(1) + " GB";
+  function everyone() {  // agentes de todos los equipos: primero los que te esperan
+    const here = last[PAGES[page][0]] || {}, order = Object.keys(STATES);
+    let all = (here.agents || []).map(a => Object.assign({ host: base }, a));
+    Object.keys(others).forEach(u => { if (u !== base) all = all.concat((others[u].agents || []).map(a => Object.assign({ host: u }, a))); });
+    return all.sort((a, b) => order.indexOf(a.status) - order.indexOf(b.status));
+  }
+  const count = L => Object.keys(STATES).map(k => [k, L.filter(a => a.status === k).length]).filter(x => x[1])
+    .map(x => '<span class="st-' + x[0] + '"><i></i>' + x[1] + " " + ({ blocked: x[1] > 1 ? "te esperan" : "te espera", done: x[1] > 1 ? "terminaron" : "terminó", working: "trabajando", idle: x[1] > 1 ? "libres" : "libre" })[x[0]] + "</span>").join("");
+  const who = a => esc([KIND[a.kind] || a.kind, a.tokens && a.tokens.model].filter(Boolean).join(" · "));
+  const tag = a => ' class="ag st-' + a.status + '" data-host="' + esc(a.host) + '" data-agent="' + esc(a.focusable ? a.id : "") + '"';
+  const sum = (L, f) => L.reduce((t, a) => t + (f(a) || 0), 0);
+  let touching = false;  // no se redibuja con el dedo encima: se perdería el toque
+  addEventListener("pointerdown", () => { touching = true; }, true);
+  ["pointerup", "pointercancel"].forEach(t => addEventListener(t, () => setTimeout(() => { touching = false; }, 50), true));
+  function put(id, h) { const el = $(id); if (el.dataset.h === h && el.innerHTML || touching && el.innerHTML) return; el.dataset.h = h; const l = el.querySelector(".list"), y = l ? l.scrollTop : 0; el.innerHTML = h; if (y) el.querySelector(".list").scrollTop = y; }
+  const NO_AGENTS = "No hay agentes abiertos en los equipos conectados.";
+
+  function renderAgents() {
+    const L = everyone();
+    if (!L.length) return put("agents", '<div class="empty">' + NO_AGENTS + "</div>");
+    const day = L.filter(a => a.tokens && a.tokens.scope === "today");
+    const cell = (v, t, c) => '<span class="n ' + (c || "") + '"><b>' + v + "</b><small>" + t + "</small></span>";
+    put("agents", '<div class="panel sum"><div class="cnt">' + count(L) + "</div>" +
+      cell(big(sum(day, a => a.tokens.read)), "leídos hoy") + cell(big(sum(day, a => a.tokens.wrote)), "escritos hoy") +
+      cell(Math.round(sum(L, a => a.usage && a.usage.cpu)) + "%", "CPU") + cell(gb(sum(L, a => a.usage && a.usage.mem_mb)), "memoria") + "</div>" +
+      '<div class="list">' + L.map(a => {
+        const t = a.tokens, u = a.usage, day = !t || t.scope === "today";
+        return "<button" + tag(a) + '><i></i><span class="nm"><b class="ell">' + esc(a.title) + '</b><small class="ell"><em>' + STATES[a.status] + "</em>" + (a.age_s == null ? "" : " · " + ago(a.age_s)) + '</small><small class="ell">' + who(a) + " · " + esc(a.dir) + " · " + esc(nameOf(a.host)) + "</small></span>" +
+          cell(t ? big(t.context) : "--", "contexto") + cell(t ? big(t.read) : "--", day ? "leídos hoy" : "total leído") + cell(t ? big(t.wrote) : "--", day ? "escritos hoy" : "total escrito") +
+          cell(u ? Math.round(u.cpu) + "%" : "--", "CPU") + cell(u ? gb(u.mem_mb) : "--", "memoria") + "</button>";
+      }).join("") + '</div><p class="foot">Tokens. «Leídos» incluye el contexto que el agente repasa en cada paso. CPU: % de un núcleo.</p>');
+  }
+
+  /* Salud: solo lo que pide hacer algo. Trabajar mucho un rato no es un problema, y un equipo apagado tampoco. */
+  const VERDICT = [{ id: "ok", t: "Todo bien", jp: "正常" }, { id: "warn", t: "Atención", jp: "注意" }, { id: "bad", t: "Urgente", jp: "危険" }];
+  const busySince = {};
+  function checkup(url, s) {
+    if (!s) return { url: url, lv: -1, say: down[url] ? "Sin conexión" : "Esperando datos" };
+    const found = [], free = s.disk.total_gb - s.disk.used_gb, g = s.gpu || {}, b = s.battery;
+    const test = (v, mid, top, low, high) => { if (v != null && v >= mid) found.push([v >= top ? 2 : 1, v >= top ? high : low]); };
+    test(s.disk.pct, 90, 95, "Queda poco disco: " + free + " GB", "Disco casi lleno: quedan " + free + " GB");
+    test(s.mem.pct, 90, 96, "Queda poca memoria libre", "Memoria casi agotada");
+    test(s.cpu.temp, 85, 95, "CPU caliente: " + deg(s.cpu.temp), "CPU demasiado caliente: " + deg(s.cpu.temp));
+    test(g.temp, 83, 90, "GPU caliente: " + deg(g.temp), "GPU demasiado caliente: " + deg(g.temp));
+    if (b && !b.plugged) test(100 - b.pct, 80, 90, "Batería baja: " + b.pct + "%", "Batería casi agotada: " + b.pct + "%");
+    busySince[url] = s.cpu.pct < 90 ? 0 : busySince[url] || Date.now();
+    if (busySince[url]) test(Date.now() - busySince[url], 12e4, Infinity, "CPU al máximo hace más de 2 min", "");
+    found.sort((x, y) => y[0] - x[0]);
+    return { url: url, lv: found.length ? found[0][0] : 0, say: found.length ? found.map(f => f[1]).join(" · ") : "Sin problemas" };
+  }
+  function wave(lv) {  // mar en calma, picado o bravo
+    let p = ""; const h = [5, 22, 52][lv], n = [2, 5, 9][lv];
+    for (let x = 0; x <= 600; x += 6) p += (x ? "L" : "M") + x + " " + (60 - h * Math.sin(x / 600 * n * 2 * Math.PI) * (lv ? .65 + .35 * Math.sin(x / 37) : 1)).toFixed(1);
+    return '<svg class="wv" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><path d="' + p + '"/></svg>';
+  }
+
+  let sound = null;  // equipo cuya música se muestra
+  function renderHome(d) {
+    const s = d.system, L = everyone(), room = 4;
+    const from = [{ url: base, m: d.media, v: d.volume }].concat(Object.keys(others).filter(u => u !== base).map(u => ({ url: u, m: others[u].media })));
+    const now = from.find(x => x.m && x.m.playing) || from.find(x => x.m);
+    const m = now && now.m, art = m && m.art ? (m.art[0] === "/" ? now.url + m.art : m.art) : null;
+    sound = now ? now.url : null;
+    const H = peers.map(p => checkup(p.url, p.url === base ? s : others[p.url] && others[p.url].system));
+    const worst = H.reduce((w, h) => h.lv > w.lv ? h : w), st = VERDICT[worst.lv] || { id: "off", t: "Sin datos", jp: "切断" };
+    put("home", '<div class="panel hs h-' + st.id + '"><button class="v" data-host="' + esc(worst.url) + '"><svg class="hex" viewBox="0 0 326 376" aria-hidden="true"><polygon points="163,3 323,95 323,281 163,373 3,281 3,95"/><polygon points="163,40 291,114 291,262 163,336 35,262 35,114"/></svg>' +
+      wave(Math.max(0, worst.lv)) + '<span class="jp">' + st.jp + "</span><b>" + st.t + "</b><small>" + (worst.lv > 0 ? esc(nameOf(worst.url)) + " necesita revisión" : H.some(h => h.lv < 0) ? "Solo de los equipos conectados" : "Ningún equipo necesita atención") + "</small></button>" +
+      '<div class="hl">' + H.map(h => '<button class="h-' + (h.lv < 0 ? "off" : VERDICT[h.lv].id) + '" data-host="' + esc(h.url) + '"><i></i><span><b class="ell">' + esc(nameOf(h.url)) + '</b><small class="ell">' + esc(h.say) + "</small></span></button>").join("") + "</div></div>" +
+      '<div class="panel ha"><button class="t" data-go="agents"><span class="jp">知能</span>Agentes<span class="cnt">' + count(L) + "</span></button>" +
+      (L.length ? L.slice(0, room).map(a => "<button" + tag(a) + '><i></i><span class="nm"><b class="ell">' + esc(a.title) + '</b><small class="ell"><em>' + STATES[a.status] + "</em> · " + [who(a), esc(nameOf(a.host))].join(" · ") + '</small></span><span class="n"><b>' + (a.tokens ? big(a.tokens.wrote) : "--") + "</b><small>" + (a.tokens && a.tokens.scope !== "today" ? "total escrito" : "escritos hoy") + "</small></span></button>").join("") +
+        (L.length > room ? '<button class="more" data-go="agents">Ver ' + (L.length - room) + " más</button>" : "") : '<p class="none">' + NO_AGENTS + "</p>") + "</div>" +
+      '<div class="panel hm' + (m && m.playing ? " playing" : "") + '"><button class="cv" data-go="audio" aria-label="Abrir Audio"' + (art ? ' style="background-image:url(&quot;' + esc(art.replace(/["\\\n]/g, encodeURIComponent)) + '&quot;)"' : "") + ">" + (art ? "" : icon("music")) + '</button><div class="nm"><small class="ell">' + (m ? esc(m.player.split(".")[0] + (m.playing ? " · suena en " : " · en pausa en ") + nameOf(now.url)) : "Audio") + '</small><b class="ell">' + esc(m ? m.title || "Sin título" : "No suena nada") + '</b><small class="ell">' + esc(m ? [m.artist, m.album].filter(Boolean).join(" · ") : "") + "</small></div>" +
+      (m ? ["prev", "toggle", "next"].map(c => '<button data-cmd="' + c + '" aria-label="' + { prev: "Anterior", toggle: "Reproducir o pausar", next: "Siguiente" }[c] + '">' + icon(c === "toggle" ? (m.playing ? "pause" : "play") : c) + "</button>").join("") : "") + "</div>");
+  }
+  function openAgent(el) {
+    if (!el.dataset.agent) return toast("Este agente no está en herdr: ábrelo en " + nameOf(el.dataset.host));
+    act("/api/agent", { id: el.dataset.agent }, el.dataset.host).then(ok => { if (ok) toast("Abierto en " + nameOf(el.dataset.host), true); });
+  }
+  ["home", "agents"].forEach(id => $(id).addEventListener("click", e => {
+    const a = e.target.closest(".ag"), c = e.target.closest("[data-cmd]"), h = e.target.closest(".hs [data-host]"), g = e.target.closest("[data-go]");
+    if (a) openAgent(a);
+    else if (c) act("/api/media", { cmd: c.dataset.cmd }, sound).then(pollPeers);
+    else if (h) { setHost(h.dataset.host); go(PAGES.findIndex(p => p[0] === "system")); }
+    else if (g) go(PAGES.findIndex(p => p[0] === g.dataset.go));
+  }));
 
   document.querySelectorAll("[data-media]").forEach(b => {
     b.innerHTML = icon(b.dataset.media === "toggle" ? "play" : b.dataset.media);
@@ -383,7 +491,7 @@
     $("brand").innerHTML = T.brand + '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>';
     $("off-art").textContent = T.off;
     cv.width = T.spec[0]; cv.height = T.spec[1];
-    $("system").innerHTML = ""; tick(); fitTitle();
+    ["home", "agents", "system"].forEach(i => { $(i).innerHTML = ""; }); tick(); fitTitle();
     if (cfg) Object.keys(last).forEach(k => render(k, last[k]));
   }
   // Evangelion conserva sus dos paletas: NERV y EVA-01
@@ -405,6 +513,7 @@
   document.addEventListener("visibilitychange", () => { startSpectrum(); poll(); });
   addEventListener("contextmenu", e => e.preventDefault());
   setInterval(pingPeers, 15000); setTimeout(pingPeers, 1500);
-  const want = PAGES.findIndex(p => p[0] === q.get("page"));
-  go(want >= 0 ? want : Number(store("und3rdeck.page")) || 0);
+  setInterval(pollPeers, 3000);
+  const saved = q.get("page") || store("und3rdeck.tab");
+  go(Math.max(0, PAGES.findIndex(p => p[0] === saved)));
 })();

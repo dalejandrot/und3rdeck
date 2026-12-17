@@ -17,6 +17,7 @@ The agent runs as a systemd user service and starts with `graphical-session.targ
 | Music | `playerctl` and an MPRIS player | No song is shown |
 | Visualizer | `cava` | Shown as not available |
 | Workspaces | `hyprctl` (Hyprland) | The page shows no workspaces |
+| AI agents | `herdr`, or Claude Code on its own | Without herdr, only Claude Code sessions are listed and they cannot be opened from the tablet |
 | NVIDIA GPU | `nvidia-smi` | No GPU data |
 | AMD GPU | Nothing: it reads `/sys` | Only usage is shown |
 

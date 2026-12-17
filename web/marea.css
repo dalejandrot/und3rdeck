@@ -16,8 +16,23 @@
 .theme-marea [data-page=deck] { background-image: url(img/marea-botones.webp); } .theme-marea [data-page=system] { background-image: url(img/marea-sistema.webp); }
 .theme-marea [data-page=audio] { background-image: url(img/marea-audio.webp); } .theme-marea [data-page=time] { background-image: url(img/marea-clima.webp); } .theme-marea [data-page=spaces] { background-image: url(img/marea-escritorios.webp); }
 .theme-marea #tabs { left: 0; right: 0; bottom: 0; height: 126px; background: #0a0e1b; }
-.theme-marea #tabs button { margin: 0; border: 0; border-top: 4px solid #1e2945; font: 400 34px "RedHat", monospace; letter-spacing: 0; text-transform: none; color: var(--text-dim); } .theme-marea #tabs button.on { color: #fff; border-color: var(--line); background: linear-gradient(rgba(255, 122, 102, .2), transparent); }
+.theme-marea #tabs button { margin: 0; border: 0; border-top: 4px solid #1e2945; font: 400 31px "RedHat", monospace; letter-spacing: 0; text-transform: none; color: var(--text-dim); } .theme-marea #tabs button.on { color: #fff; border-color: var(--line); background: linear-gradient(rgba(255, 122, 102, .2), transparent); }
 .theme-marea .empty { padding: 30px 50px; background: rgba(6, 8, 17, .92); border: 2px solid var(--line); color: var(--text); font-size: 38px; }
+
+/* Resumen y Agentes: los mismos monitores de Escritorios */
+.theme-marea [data-page=home], .theme-marea [data-page=agents] { background-image: url(img/marea-escritorios.webp); }
+.theme-marea #home, .theme-marea #agents { margin: 0 70px; text-shadow: var(--glow); } .theme-marea .st-working { --st: #8fb1ff; } .theme-marea .st-done { --st: #ffd0a0; } .theme-marea .st-idle { --st: #b4c3ea; }
+.theme-marea .hs, .theme-marea .ha, .theme-marea .hm, .theme-marea .sum { border: 26px solid transparent; border-image: url(img/marea-monitor.webp) 26 fill / 26px stretch; }
+.theme-marea #home .t { height: 60px; font: 500 34px "RedHat", monospace; letter-spacing: 0; } .theme-marea #home .t > em { font-weight: 400; font-size: 28px; } .theme-marea .cnt { font: 400 25px "RedHat", monospace; } .theme-marea .cnt span { margin-left: 18px; } .theme-marea .cnt i { border-radius: 50%; }
+.theme-marea .hs { top: 14px; width: 700px; height: 916px; padding: 6px 18px 12px; } .theme-marea .hs .v { border: 0; justify-content: flex-end; align-items: flex-start; text-align: left !important; } .theme-marea .h-ok { --h: #a9c4ff; } .theme-marea .h-off { --h: #7f92c4; }
+.theme-marea .hs .wv { display: block; width: 100%; height: 190px; margin-bottom: 14px; fill: none; stroke: var(--h); stroke-width: 5; } .theme-marea .hs .wv path { vector-effect: non-scaling-stroke; }
+.theme-marea .hs .v b { font: 300 104px/116px "RedHat", monospace; letter-spacing: -.06em; text-transform: none; color: var(--text); } .theme-marea .hs .v small { font: 400 30px/42px "RedHat", monospace; } .theme-marea .hs .h-warn small { color: #ffd0a0; }
+.theme-marea .hs .hl button { height: 104px; background: rgba(8, 12, 30, .62); } .theme-marea .hs .hl i { border-radius: 50%; } .theme-marea .hs .hl b { font: 500 33px/42px "RedHat", monospace; } .theme-marea .hs .hl small { font: 400 26px/34px "RedHat", monospace; }
+.theme-marea .ha { left: 716px; top: 14px; height: 670px; padding: 4px 18px; } .theme-marea .ha .ag { background: rgba(8, 12, 30, .62); height: 116px; margin: 0 0 8px; } .theme-marea .ha .more { height: 46px; font: 400 30px "RedHat", monospace; }
+.theme-marea .ag .nm b { font: 500 33px/42px "RedHat", monospace; } .theme-marea .ag .nm small { font: 400 25px/33px "RedHat", monospace; } .theme-marea .ag { padding-left: 38px; } .theme-marea .ag.st-blocked { background: rgba(255, 122, 102, .2) !important; }
+.theme-marea .n { width: 176px; margin-left: 6px; } .theme-marea .n b { font: 300 42px/50px "RedHat", monospace; letter-spacing: -.04em; } .theme-marea .n small { font: 400 23px/30px "RedHat", monospace; letter-spacing: -.03em; }
+.theme-marea .hm { left: 716px; top: 694px; height: 236px; padding: 0 18px; } .theme-marea .hm .cv { width: 160px; height: 160px; } .theme-marea .hm .nm b { font: 300 46px/60px "RedHat", monospace; letter-spacing: -.03em; } .theme-marea .hm .nm small { font: 400 27px/38px "RedHat", monospace; } .theme-marea .hm [data-cmd] { width: 104px; height: 110px; border: 2px solid #5f7bbd; } .theme-marea .hm [data-cmd=toggle] { background: var(--amber); color: var(--bg); }
+.theme-marea .sum { top: 14px; height: 148px; padding: 0 18px; } .theme-marea .sum .cnt { font-size: 28px; } .theme-marea #agents .list { top: 172px; bottom: 60px; } .theme-marea #agents .ag { height: 130px; border: 2px solid #3a4f86; background: rgba(10, 16, 34, .88); } .theme-marea #agents .foot { bottom: 14px; font: 400 24px/36px "RedHat", monospace; }
 
 /* Botones */
 .theme-marea #buttons { position: relative; margin: 0; }

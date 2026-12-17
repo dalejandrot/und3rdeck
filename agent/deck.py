@@ -27,6 +27,7 @@ from urllib.parse import parse_qs, unquote, urlparse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+from agents import Agents  # noqa: E402
 from common import run  # noqa: E402
 
 ROOT = os.path.dirname(HERE)
@@ -173,6 +174,8 @@ class Deck:
         self.volume = Cached(backend.volume, 0.7)
         self.spaces = Cached(backend.spaces, 0.7)
         self.weather = Cached(self._weather, 900)
+        self.ai = Agents()
+        self.agents = Cached(self.ai.list, 2) if self.ai.available() else None
         self.spectrum = Spectrum()
         self.buttons = {b["id"]: b for b in cfg["buttons"]}
         self.hosts = {"%s:%d" % (h, self.port) for h in (ts.ip, ts.name, ts.name.split(".")[0])}
@@ -202,7 +205,7 @@ class Deck:
 
     def public_config(self):
         return {"name": self.cfg.get("name") or self.ts.name.split(".")[0], "os_kind": self.b.os_kind,
-                "caps": self.b.caps, "peers": self.cfg.get("peers", []),
+                "caps": dict(self.b.caps, agents=bool(self.agents)), "peers": self.cfg.get("peers", []),
                 "buttons": [{"id": b["id"], "label": b["label"], "icon": b.get("icon", "app"),
                              "confirm": bool(b.get("confirm")), "available": self.b.available(b["cmd"])}
                             for b in self.cfg["buttons"]]}
@@ -223,6 +226,8 @@ class Deck:
             out["media"], out["volume"] = m, self.volume.get()
         if "spaces" in parts:
             out["spaces"] = self.spaces.get()
+        if "agents" in parts:
+            out["agents"] = self.agents.get() if self.agents else None
         if "weather" in parts:
             out["weather"] = self.weather.get()
         return out
@@ -258,6 +263,17 @@ class Deck:
             return True, ""
         return code == 0, "" if code == 0 else "Terminó con código %d" % code
 
+    def focus_agent(self, aid):
+        """Muestra el agente en herdr y, si el escritorio lo permite, trae su ventana al frente."""
+        if not any(a["id"] == aid and a["focusable"] for a in (self.agents.get() if self.agents else [])):
+            return False
+        ok = self.ai.focus(aid)
+        wins = [w for s in self.b.spaces() or [] for w in s["windows"] if w["app"].lower() == "herdr"]
+        if ok and wins:
+            self.b.focus_window(wins[0]["id"])
+            self.spaces.clear()
+        return ok
+
     def post(self, path, d):
         if path == "/api/press":
             return self.press(str(d.get("id")))
@@ -276,6 +292,9 @@ class Deck:
         elif path == "/api/window":
             ok = self.b.focus_window(str(d.get("id")))
             self.spaces.clear()
+        elif path == "/api/agent":
+            ok = self.focus_agent(str(d.get("id")))
+            self.agents and self.agents.clear()
         else:
             return None, "No existe"
         return ok, "" if ok else "El equipo no respondió"
@@ -440,7 +459,7 @@ def main():
         backend.system()
         time.sleep(1)
         print(json.dumps({"system": backend.system(), "media": backend.media(), "volume": backend.volume(),
-                          "spaces": backend.spaces(), "caps": backend.caps,
+                          "spaces": backend.spaces(), "agents": Agents().list(), "caps": backend.caps,
                           "no_disponibles": [b["id"] for b in cfg["buttons"] if not backend.available(b["cmd"])]},
                          indent=1, ensure_ascii=False))
         return

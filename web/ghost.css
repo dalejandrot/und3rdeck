@@ -34,6 +34,24 @@
 .theme-ghost #tabs button { position: relative; margin: 0; border: 0; font: 500 34px "Saira", sans-serif; letter-spacing: 0; text-transform: none; color: var(--text-dim); } .theme-ghost #tabs .jp { font-size: 36px; }
 .theme-ghost #tabs button.on { background: none; color: var(--hi); } .theme-ghost #tabs button.on:before { content: ""; position: absolute; left: 0; right: 0; top: -5px; height: 8px; background: var(--line); }
 
+/* Resumen y Agentes: lecturas finas; el estado es un hexágono */
+.theme-ghost [data-page=home] { background-image: linear-gradient(rgba(8,16,18,.95), rgba(8,16,18,.8) 45%, rgba(8,16,18,.86) 75%, #081012), url(img/amanecer.webp); } .theme-ghost [data-page=agents] { background-image: linear-gradient(#081012, rgba(8,16,18,.72) 30%, rgba(8,16,18,.82) 80%, #081012), url(img/red.webp); }
+.theme-ghost #home, .theme-ghost #agents { margin: 0 36px; } .theme-ghost .st-blocked { --st: var(--deny); } .theme-ghost .st-done { --st: var(--vio); }
+.theme-ghost #home .t { height: 72px; font: 500 38px "Saira", sans-serif; letter-spacing: 0; } .theme-ghost #home .t > em { font-size: 32px; }
+.theme-ghost .cnt { font: 500 34px "Saira", sans-serif; } .theme-ghost .cnt i, .theme-ghost .ag > i { width: 22px; height: 25px; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.theme-ghost .hs { width: 720px; height: 940px; padding: 0; } .theme-ghost .hs .v { border: 0; } .theme-ghost .hs .hex { display: block; position: absolute; left: 50%; top: 50%; width: 480px; height: 554px; margin: -277px 0 0 -240px; fill: rgba(8, 20, 22, .72); stroke: currentColor; stroke-width: 2.5; } .theme-ghost .hs .hex polygon + polygon { fill: none; stroke-opacity: .35; stroke-width: 10; }
+.theme-ghost .ha { left: 776px; height: 690px; padding: 0; border-top: 2px solid var(--line); } .theme-ghost .hm { left: 776px; top: 706px; height: 230px; padding: 0; border-top: 2px solid var(--line); }
+.theme-ghost .hs .v > span, .theme-ghost .hs .v b, .theme-ghost .hs .v small { position: relative; } .theme-ghost .hs .v .jp { font-size: 64px; line-height: 80px; } .theme-ghost .hs .v b { font: 300 92px/104px "Saira", sans-serif; letter-spacing: 0; text-transform: none; color: var(--hi); } .theme-ghost .hs .v small { width: 330px; font: 500 34px/40px "Saira", sans-serif; color: var(--text-dim); }
+.theme-ghost .hs .hl button { height: 106px; margin-top: 10px; border: 2px solid var(--line-dim); background: var(--panel); } .theme-ghost .hs .hl i { width: 32px; height: 37px; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.theme-ghost .hs .hl b { font: 500 40px/46px "Saira", sans-serif; color: var(--hi); } .theme-ghost .hs .hl small { font: 500 32px/38px "Saira", sans-serif; }
+.theme-ghost .ag { padding-left: 84px; } .theme-ghost .ag > i { left: 24px; top: 50%; bottom: auto; width: 36px; height: 41px; margin-top: -20px; } .theme-ghost .ag .nm b { font: 500 41px/48px "Saira", sans-serif; color: var(--hi); } .theme-ghost .ag .nm small { font: 500 30px/36px "Saira", sans-serif; }
+.theme-ghost .ha .ag { height: 130px; margin: 0 0 10px; border: 2px solid var(--line-dim); background: var(--panel); } .theme-ghost .ag.st-blocked { border-color: var(--deny) !important; } .theme-ghost .ha .more { height: 50px; font: 500 34px "Saira", sans-serif; }
+.theme-ghost .n b { font: 300 52px/58px "Saira", sans-serif; color: var(--hi); } .theme-ghost .n small { font: 500 28px/32px "Saira", sans-serif; }
+.theme-ghost .hm .cv { border-radius: 50%; border: 2.5px solid var(--cyan); background-color: rgba(8, 16, 18, .5); } .theme-ghost .hm .nm b { font: 300 60px/74px "Saira", sans-serif; color: var(--hi); } .theme-ghost .hm .nm small { font: 500 32px/40px "Saira", sans-serif; }
+.theme-ghost .hm [data-cmd] { width: 112px; height: 112px; border: 2.5px solid var(--line); border-radius: 50%; color: var(--hi); background: rgba(8, 16, 18, .6); } .theme-ghost .hm [data-cmd] svg { width: 52px; height: 52px; stroke-width: 1.3; } .theme-ghost .hm [data-cmd=toggle] { background: var(--line); color: var(--bg); }
+.theme-ghost .sum { border-bottom: 2px solid var(--line-dim); padding: 0 24px 0 0; } .theme-ghost .sum .cnt { font-size: 38px; } .theme-ghost #agents .foot { font: 500 28px/36px "Saira", sans-serif; }
+.theme-ghost #home .none { font-size: 38px; }
+
 /* Botones: panal. El recorte también limita el toque, porque las filas se solapan */
 .theme-ghost #buttons { position: relative; margin: 0; }
 .theme-ghost .empty { padding: 30px 50px; border: 2px solid var(--line); background: rgba(8, 16, 18, .9); color: var(--hi); font-size: 42px; line-height: 1.3; }
